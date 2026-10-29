@@ -1,0 +1,478 @@
+import React from 'react';
+import { useApp } from '../../context/AppContext';
+import {
+  Activity,
+  Stethoscope,
+  Pill,
+  FileText,
+  Baby,
+  PhoneCall,
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  MapPin,
+  HeartPulse,
+  Users,
+  Building2,
+  Award,
+  Zap,
+  Clock,
+  Compass
+} from 'lucide-react';
+
+interface HomePageProps {
+  onNavigate: (page: string) => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const { doctors, pharmacies, setShowGuidedTour, selectedLocation } = useApp();
+
+  const verifiedDoctorsCount = doctors.filter((d) => d.verificationStatus === 'verified').length;
+  const verifiedPharmaciesCount = pharmacies.filter((p) => p.verificationStatus === 'verified').length;
+
+  return (
+    <div className="space-y-16 pb-12">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 pt-10 pb-16 border-b border-teal-100/60">
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-teal-200/30 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-sky-200/30 blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Headlines & CTAs */}
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 border border-teal-300 text-teal-900 text-xs font-semibold shadow-xs">
+                <Award className="w-4 h-4 text-teal-700" />
+                <span>Anveshana Innovation Project • SDG 3 Good Health</span>
+              </div>
+
+              {/* Headline */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+                Your Health Journey, <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-700 via-teal-600 to-cyan-600">
+                  Connected in One Place.
+                </span>
+              </h1>
+
+              {/* Description */}
+              <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                Get AI-assisted health guidance, discover verified local healthcare providers, book consultations, manage prescriptions, and find prescribed medicines through one integrated platform.
+              </p>
+
+              {/* Demonstration location pill */}
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
+                <MapPin className="w-4 h-4 text-teal-600" />
+                <span>Active Demonstration Region: <strong>{selectedLocation}</strong></span>
+              </div>
+
+              {/* Primary Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <button
+                  onClick={() => onNavigate('assessment')}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-teal-700/25 transition-all hover:scale-[1.02]"
+                >
+                  <Activity className="w-5 h-5 text-teal-200" />
+                  Assess My Symptoms
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={() => onNavigate('providers')}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border-2 border-slate-300 hover:border-teal-600 flex items-center justify-center gap-2.5 shadow-xs transition-all"
+                >
+                  <Stethoscope className="w-5 h-5 text-teal-700" />
+                  Find a Doctor
+                </button>
+              </div>
+
+              {/* Master Tour Trigger Banner */}
+              <div className="pt-2">
+                <button
+                  onClick={() => setShowGuidedTour(true)}
+                  className="w-full sm:w-auto inline-flex items-center gap-2 text-xs font-semibold text-teal-900 bg-teal-100/70 hover:bg-teal-200/80 px-4 py-2 rounded-lg border border-teal-300 transition-colors"
+                >
+                  <Compass className="w-4 h-4 text-teal-700" />
+                  <span>Competition Judges: Click here for the 17-Step Guided Innovation Scenario</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Innovation Showcase Card */}
+            <div className="lg:col-span-5">
+              <div className="bg-white rounded-2xl p-6 shadow-xl border border-teal-100 relative">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+                      <HeartPulse className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-slate-900 text-sm">Raahsaathi Care Flow</div>
+                      <div className="text-[10px] text-teal-700 font-semibold uppercase">Real-Time Innovation Chain</div>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">
+                    Active System
+                  </span>
+                </div>
+
+                {/* Vertical Step Nodes */}
+                <div className="mt-4 space-y-3">
+                  <div className="flex items-start gap-3 p-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+                    <div className="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      1
+                    </div>
+                    <div className="text-xs">
+                      <div className="font-bold text-slate-900">AI Health Guidance</div>
+                      <p className="text-slate-500 text-[11px]">Non-diagnostic symptom triage with immediate red-flag detection.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+                    <div className="w-7 h-7 rounded-lg bg-teal-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      2
+                    </div>
+                    <div className="text-xs">
+                      <div className="font-bold text-slate-900">Verified Local Doctors</div>
+                      <p className="text-slate-500 text-[11px]">MPMC & NMC registration verified before listing.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+                    <div className="w-7 h-7 rounded-lg bg-teal-800 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      3
+                    </div>
+                    <div className="text-xs">
+                      <div className="font-bold text-slate-900">Prescription Vault & Pharmacy</div>
+                      <p className="text-slate-500 text-[11px]">Digital doctor-signed Rx with real-time medicine stock check.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                    <div className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      4
+                    </div>
+                    <div className="text-xs">
+                      <div className="font-bold text-rose-950">Maternal & Emergency Care</div>
+                      <p className="text-rose-700 text-[11px]">ASHA network linkage, ANC reminders & 108 emergency dispatch.</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Stats Grid */}
+                <div className="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                  <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="text-lg font-bold text-teal-800">{verifiedDoctorsCount}</div>
+                    <div className="text-[10px] text-slate-500 font-medium">Verified Doctors</div>
+                  </div>
+                  <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="text-lg font-bold text-teal-800">{verifiedPharmaciesCount}</div>
+                    <div className="text-[10px] text-slate-500 font-medium">Pharmacies</div>
+                  </div>
+                  <div className="bg-slate-50 p-2 rounded-lg">
+                    <div className="text-lg font-bold text-rose-700">24x7</div>
+                    <div className="text-[10px] text-slate-500 font-medium">108 Hotline</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Core Innovation Diagram Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+          <div className="text-xs font-bold uppercase tracking-wider text-teal-700">
+            Anveshana Core Innovation Workflow
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Connecting Every Step from Symptom to Cure
+          </h2>
+          <p className="text-sm text-slate-600">
+            Unlike fragmented apps, Raahsaathi unites clinical guidance, certified practitioners, and local medicine fulfillment into a single verified loop.
+          </p>
+        </div>
+
+        {/* Horizontal Process Steps */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3">
+              <Activity className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-bold text-teal-700 uppercase">Step 1</span>
+            <h3 className="text-base font-bold text-slate-900 mt-1 mb-2">AI Symptom Assessment</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Patients enter symptoms, duration, and severity. Clear safety rules detect urgent warning signs and provide initial non-diagnostic education.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-bold text-teal-700 uppercase">Step 2</span>
+            <h3 className="text-base font-bold text-slate-900 mt-1 mb-2">Verified Local Doctors</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              System recommends the right specialty. Patients choose an accredited practitioner with verified medical council credentials.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3">
+              <FileText className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-bold text-teal-700 uppercase">Step 3</span>
+            <h3 className="text-base font-bold text-slate-900 mt-1 mb-2">Prescription Vault</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Doctors generate tamper-evident digital prescriptions with dosage regimens, automatically saved in the patient’s vault.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3">
+              <Pill className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-bold text-teal-700 uppercase">Step 4</span>
+            <h3 className="text-base font-bold text-slate-900 mt-1 mb-2">Medicine Availability</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Check live inventory at local pharmacies, prevent unverified antibiotic dispensing, and request delivery or pickup.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Rural & Semi-Urban Relevance Section */}
+      <section className="bg-slate-900 text-white py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+                <Users className="w-3.5 h-3.5" />
+                <span>Empowering Grassroots Healthcare</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Designed for Rural and Semi-Urban Realities
+              </h2>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                In districts like Sehore and Raisen, patients often travel 30+ kilometres without knowing if a doctor is available or if pharmacies have essential fever, maternal, or antibiotic medicines. Raahsaathi bridges this critical gap.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                    <Baby className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">ASHA Sahayogini Connectivity</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Tracks antenatal care and immunization schedules linked directly to local frontline health workers.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                    <Pill className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">Pradhan Mantri Jan Aushadhi</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Highlights low-cost generic substitutes and reported inventory at government dispensaries.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                    <PhoneCall className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">102 Janani & 108 Emergency</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      One-click dispatch for maternal complications, snake bites, and severe dehydrations.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">Zero Quackery Enforcement</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Only state medical council verified doctors are permitted to consult and issue digital prescriptions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quote Card */}
+            <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-6 border border-slate-700 space-y-4">
+              <div className="text-teal-400 font-bold text-xs uppercase tracking-wider">
+                Innovation Impact Summary
+              </div>
+              <blockquote className="text-sm italic text-slate-200 leading-relaxed border-l-2 border-teal-500 pl-4">
+                “Raahsaathi prevents unnecessary travel for rural families, reduces dangerous delayed emergency visits, and establishes a transparent medicine supply chain.”
+              </blockquote>
+              <div className="pt-2 text-xs text-slate-400">
+                <p className="font-semibold text-white">Anveshana Innovation Project Assessment</p>
+                <p>SDG 3: Good Health and Well-being Target 3.8</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Module Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Explore Raahsaathi Integrated Modules
+          </h2>
+          <p className="text-sm text-slate-600">
+            Click any module below to interact with the working prototype.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Card 1: AI Health Assessment */}
+          <div
+            onClick={() => onNavigate('assessment')}
+            className="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <Activity className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              AI Symptom Assessment
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              Input age, duration, symptoms, and red flags. Get educational triage, risk rating, and recommended medical specialty.
+            </p>
+            <div className="text-xs font-bold text-teal-700 flex items-center gap-1">
+              Start Assessment <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
+          {/* Card 2: Verified Doctor Directory */}
+          <div
+            onClick={() => onNavigate('providers')}
+            className="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <Stethoscope className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              Find a Doctor / Hospital
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              Filter verified MBBS/MD doctors, Community Health Centres, and clinics by distance, specialty, and consultation modes.
+            </p>
+            <div className="text-xs font-bold text-teal-700 flex items-center gap-1">
+              Browse Directory <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
+          {/* Card 3: Prescription Vault */}
+          <div
+            onClick={() => onNavigate('prescriptions')}
+            className="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <FileText className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              Prescription Vault & OCR
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              Store doctor-issued prescriptions or upload paper slips with OCR extraction. One-click search for prescribed medicines.
+            </p>
+            <div className="text-xs font-bold text-teal-700 flex items-center gap-1">
+              View My Vault <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
+          {/* Card 4: Medicine Availability */}
+          <div
+            onClick={() => onNavigate('medicines')}
+            className="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <Pill className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              Medicine Stock & Orders
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              Locate in-stock generic and brand medicines in local pharmacies. Strict prescription verification for Schedule H drugs.
+            </p>
+            <div className="text-xs font-bold text-teal-700 flex items-center gap-1">
+              Search Medicines <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
+          {/* Card 5: Mother & Child Care */}
+          <div
+            onClick={() => onNavigate('maternal-child')}
+            className="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <Baby className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              Mother & Child Healthcare
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              Antenatal care (ANC) checkup timeline, gestational risk alerts, and full national childhood immunization schedules.
+            </p>
+            <div className="text-xs font-bold text-teal-700 flex items-center gap-1">
+              Track Maternal Health <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
+          {/* Card 6: Emergency Support */}
+          <div
+            onClick={() => onNavigate('emergency')}
+            className="group cursor-pointer p-6 rounded-2xl bg-rose-50/60 border border-rose-200 hover:border-rose-500 hover:shadow-lg transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <PhoneCall className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-rose-950 mb-2 group-hover:text-rose-700 transition-colors">
+              Emergency Support 108
+            </h3>
+            <p className="text-xs text-rose-800 leading-relaxed mb-4">
+              Rapid 108/102 contact shortcuts, 24x7 trauma hospital capacities, critical first-aid guides, and verified public alerts.
+            </p>
+            <div className="text-xs font-bold text-rose-700 flex items-center gap-1">
+              Emergency Guidance <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to action banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 text-center md:text-left">
+            <h3 className="text-2xl font-bold">Ready to Experience the Complete Workflow?</h3>
+            <p className="text-sm text-teal-200 max-w-xl">
+              Switch roles to Doctor, Pharmacy, or Administrator anytime from the top bar to inspect how consultations, prescriptions, and orders sync in real time.
+            </p>
+          </div>
+          <button
+            onClick={() => setShowGuidedTour(true)}
+            className="px-6 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-md shrink-0 flex items-center gap-2"
+          >
+            <Compass className="w-4 h-4 text-teal-700" />
+            Start Guided Tour
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+};

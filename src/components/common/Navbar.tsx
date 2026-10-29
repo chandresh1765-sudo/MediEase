@@ -1,0 +1,437 @@
+import React, { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { UserRole } from '../../types';
+import {
+  HeartPulse,
+  Activity,
+  Stethoscope,
+  Pill,
+  FileText,
+  Baby,
+  PhoneCall,
+  LayoutDashboard,
+  Bell,
+  MapPin,
+  RefreshCw,
+  Compass,
+  Menu,
+  X,
+  UserCheck,
+  Building2,
+  Store,
+  ShieldCheck
+} from 'lucide-react';
+
+interface NavbarProps {
+  currentPage: string;
+  onNavigate: (page: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
+  const {
+    currentUser,
+    switchRole,
+    selectedLocation,
+    setSelectedLocation,
+    notifications,
+    markNotificationRead,
+    setShowGuidedTour,
+    resetAllDemoData
+  } = useApp();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+
+  const unreadNotifs = notifications.filter((n) => !n.isRead);
+
+  const roles: { role: UserRole; label: string; icon: any; name: string }[] = [
+    { role: 'patient', label: 'Patient', icon: UserCheck, name: 'Ananya Sharma' },
+    { role: 'doctor', label: 'Doctor', icon: Stethoscope, name: 'Dr. Rajesh Verma' },
+    { role: 'hospital', label: 'Hospital', icon: Building2, name: 'Bhopal CHC' },
+    { role: 'pharmacy', label: 'Pharmacy', icon: Store, name: 'Sanjeevani Medicos' },
+    { role: 'admin', label: 'Admin', icon: ShieldCheck, name: 'Directorate Admin' }
+  ];
+
+  const locations = [
+    'Bhopal (All Zones)',
+    'Bhopal - Arera Colony / MP Nagar',
+    'Bhopal - Karond / Old City',
+    'Sehore (Rural Block)',
+    'Raisen (Rural Block)',
+    'Indore (Central & Vijay Nagar)'
+  ];
+
+  const handleRoleChange = (role: UserRole) => {
+    switchRole(role);
+    if (role === 'patient') {
+      onNavigate('patient-dashboard');
+    } else if (role === 'doctor') {
+      onNavigate('doctor-dashboard');
+    } else if (role === 'hospital') {
+      onNavigate('hospital-dashboard');
+    } else if (role === 'pharmacy') {
+      onNavigate('pharmacy-dashboard');
+    } else if (role === 'admin') {
+      onNavigate('admin-dashboard');
+    }
+  };
+
+  const getDashboardPage = () => {
+    switch (currentUser.role) {
+      case 'doctor':
+        return 'doctor-dashboard';
+      case 'hospital':
+        return 'hospital-dashboard';
+      case 'pharmacy':
+        return 'pharmacy-dashboard';
+      case 'admin':
+        return 'admin-dashboard';
+      case 'patient':
+      default:
+        return 'patient-dashboard';
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      {/* Top Demo Bar */}
+      <div className="bg-slate-900 text-white text-xs px-4 py-2 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          {/* Demo Role Switcher */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-teal-400 font-semibold flex items-center gap-1.5 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Demo Mode Active:
+            </span>
+            <div className="flex items-center gap-1 bg-slate-800/90 p-0.5 rounded-lg border border-slate-700">
+              {roles.map(({ role, label, icon: Icon, name }) => {
+                const isActive = currentUser.role === role;
+                return (
+                  <button
+                    key={role}
+                    onClick={() => handleRoleChange(role)}
+                    title={`Switch to ${name} (${label})`}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all ${
+                      isActive
+                        ? 'bg-teal-600 text-white shadow-xs font-semibold'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-700/60'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right actions: Location + Guided Scenario + Reset */}
+          <div className="flex items-center gap-2.5 flex-wrap ml-auto">
+            {/* Location selector */}
+            <div className="flex items-center gap-1 text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700">
+              <MapPin className="w-3.5 h-3.5 text-teal-400" />
+              <select
+                value={selectedLocation}
+                onChange={(e) => setSelectedLocation(e.target.value)}
+                className="bg-transparent text-white text-xs focus:outline-none cursor-pointer pr-1"
+              >
+                {locations.map((loc) => (
+                  <option key={loc} value={loc} className="bg-slate-900 text-white">
+                    {loc}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Guided Tour Trigger */}
+            <button
+              onClick={() => setShowGuidedTour(true)}
+              className="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-semibold px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-xs transition-all"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>17-Step Master Demo</span>
+            </button>
+
+            {/* Reset Demo Data */}
+            <button
+              onClick={resetAllDemoData}
+              title="Reset all appointments, prescriptions and orders to initial demo state"
+              className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition-colors"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navbar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div
+            onClick={() => onNavigate('home')}
+            className="flex items-center gap-3 cursor-pointer group"
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
+              <HeartPulse className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-extrabold tracking-tight text-slate-900">
+                  Raah<span className="text-teal-700">saathi</span>
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200">
+                  SDG 3
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
+                Road to Better Health • Anveshana
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1">
+            <button
+              onClick={() => onNavigate('home')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                currentPage === 'home'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              Home
+            </button>
+
+            <button
+              onClick={() => onNavigate('assessment')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                currentPage === 'assessment'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Activity className="w-4 h-4 text-teal-600" />
+              AI Assessment
+            </button>
+
+            <button
+              onClick={() => onNavigate('providers')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                currentPage === 'providers'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Stethoscope className="w-4 h-4 text-teal-600" />
+              Find a Doctor
+            </button>
+
+            <button
+              onClick={() => onNavigate('medicines')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                currentPage === 'medicines'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Pill className="w-4 h-4 text-teal-600" />
+              Medicines
+            </button>
+
+            <button
+              onClick={() => onNavigate('prescriptions')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                currentPage === 'prescriptions'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <FileText className="w-4 h-4 text-teal-600" />
+              Prescriptions
+            </button>
+
+            <button
+              onClick={() => onNavigate('maternal-child')}
+              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                currentPage === 'maternal-child'
+                  ? 'bg-teal-50 text-teal-800 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Baby className="w-4 h-4 text-teal-600" />
+              Mother & Child
+            </button>
+
+            <button
+              onClick={() => onNavigate('emergency')}
+              className={`px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-all ${
+                currentPage === 'emergency'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'text-rose-600 hover:bg-rose-50'
+              }`}
+            >
+              <PhoneCall className="w-4 h-4 animate-bounce" />
+              Emergency 108
+            </button>
+          </nav>
+
+          {/* Right Header Controls: Notifications & Dashboard */}
+          <div className="flex items-center gap-3">
+            {/* Notification Bell */}
+            <div className="relative">
+              <button
+                onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
+                className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+                aria-label="Notifications"
+              >
+                <Bell className="w-5 h-5" />
+                {unreadNotifs.length > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-teal-600 text-white rounded-full text-[10px] font-bold flex items-center justify-center">
+                    {unreadNotifs.length}
+                  </span>
+                )}
+              </button>
+
+              {/* Notification Popover */}
+              {notifDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 p-3">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                    <span className="font-bold text-sm text-slate-900">
+                      Notifications ({notifications.length})
+                    </span>
+                    <button
+                      onClick={() => setNotifDropdownOpen(false)}
+                      className="text-xs text-slate-400 hover:text-slate-700"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <div className="max-h-72 overflow-y-auto space-y-2">
+                    {notifications.length === 0 ? (
+                      <p className="text-xs text-slate-500 py-3 text-center">No notifications</p>
+                    ) : (
+                      notifications.slice(0, 6).map((n) => (
+                        <div
+                          key={n.id}
+                          onClick={() => {
+                            markNotificationRead(n.id);
+                            if (n.linkToModule) onNavigate(n.linkToModule);
+                            setNotifDropdownOpen(false);
+                          }}
+                          className={`p-2.5 rounded-lg text-xs cursor-pointer transition-colors ${
+                            n.isRead ? 'bg-slate-50 text-slate-600' : 'bg-teal-50/70 border border-teal-100 text-slate-900 font-medium'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-semibold text-teal-800">{n.title}</span>
+                            <span className="text-[10px] text-slate-400">{n.timestamp}</span>
+                          </div>
+                          <p className="line-clamp-2 text-slate-600">{n.message}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Dashboard Link for current active role */}
+            <button
+              onClick={() => onNavigate(getDashboardPage())}
+              className={`px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all ${
+                currentPage === getDashboardPage()
+                  ? 'bg-teal-800 text-white shadow-md'
+                  : 'bg-teal-700 hover:bg-teal-800 text-white shadow-sm'
+              }`}
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              <span className="hidden sm:inline">
+                {currentUser.role === 'patient'
+                  ? 'My Dashboard'
+                  : `${currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)} Portal`}
+              </span>
+            </button>
+
+            {/* Mobile menu toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+          <button
+            onClick={() => {
+              onNavigate('home');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+          >
+            Home
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('assessment');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <Activity className="w-4 h-4 text-teal-600" /> AI Symptom Assessment
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('providers');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <Stethoscope className="w-4 h-4 text-teal-600" /> Find a Doctor / Hospital
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('medicines');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <Pill className="w-4 h-4 text-teal-600" /> Medicines & Pharmacy Stock
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('prescriptions');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <FileText className="w-4 h-4 text-teal-600" /> Prescription Vault
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('maternal-child');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+          >
+            <Baby className="w-4 h-4 text-teal-600" /> Mother & Child Healthcare
+          </button>
+          <button
+            onClick={() => {
+              onNavigate('emergency');
+              setMobileMenuOpen(false);
+            }}
+            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2"
+          >
+            <PhoneCall className="w-4 h-4" /> Emergency 108 & Health Alerts
+          </button>
+        </div>
+      )}
+    </header>
+  );
+};
