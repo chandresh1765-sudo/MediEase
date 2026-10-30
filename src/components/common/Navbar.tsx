@@ -99,10 +99,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Demo Role Switcher */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-teal-400 font-semibold flex items-center gap-1.5 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              Demo Mode Active:
-            </span>
             <div className="flex items-center gap-1 bg-slate-800/90 p-0.5 rounded-lg border border-slate-700">
               {roles.map(({ role, label, icon: Icon, name }) => {
                 const isActive = currentUser.role === role;
