@@ -35,8 +35,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="space-y-16 pb-12">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 pt-10 pb-16 border-b border-teal-100/60">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-teal-200/30 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-sky-200/30 blur-3xl pointer-events-none" />
+        {/* Ambient Pulsing Glow Orbs */}
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-teal-200/35 blur-3xl pointer-events-none animate-pulse" />
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-200/35 blur-3xl pointer-events-none animate-pulse" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -44,7 +45,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Brand Identity Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shadow-xs">
-                <HeartPulse className="w-4 h-4 text-teal-600" />
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                </span>
+                <HeartPulse className="w-4 h-4 text-teal-600 animate-pulse" />
                 <span className="tracking-wide">
                   <strong className="font-black text-slate-900">RAAH<span className="text-teal-700">SAATHI</span></strong> • Healthcare Access & Emergency Support
                 </span>
@@ -77,15 +82,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <button
                   onClick={() => onNavigate('assessment')}
-                  className="relative w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-teal-700/25 transition-all hover:scale-[1.02] group"
+                  className="relative w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-teal-700 via-teal-600 to-teal-800 hover:from-teal-800 hover:to-teal-900 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-teal-700/30 hover:shadow-teal-700/50 transition-all hover:scale-[1.02] group ring-2 ring-teal-500/30 hover:ring-teal-400/80"
                 >
+                  {/* Subtle pulsing glow ring behind button */}
+                  <span className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 opacity-30 group-hover:opacity-70 blur-xs animate-pulse -z-10" />
                   <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-200 opacity-80"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
                   </span>
                   <Activity className="w-5 h-5 text-teal-200 animate-pulse" />
                   <span>Assess My Symptoms</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
 
                 <button
@@ -104,11 +111,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
-                      <HeartPulse className="w-5 h-5" />
+                      <HeartPulse className="w-5 h-5 animate-pulse" />
                     </div>
                     <div>
                       <div className="font-bold text-slate-900 text-sm">Raahsaathi Care Flow</div>
-                      <div className="text-[10px] text-teal-700 font-semibold uppercase">Connected Care Journey</div>
+                      <div className="text-[10px] text-teal-700 font-semibold uppercase flex items-center gap-1.5">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                        </span>
+                        Connected Care Journey
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -146,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
 
                   <div className="flex items-start gap-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200">
-                    <div className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0 animate-pulse">
                       4
                     </div>
                     <div className="text-xs">
@@ -167,7 +180,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     <div className="text-[10px] text-slate-500 font-medium">Pharmacies</div>
                   </div>
                   <div className="bg-slate-50 p-2 rounded-lg">
-                    <div className="text-lg font-bold text-rose-700">24x7</div>
+                    <div className="text-lg font-bold text-rose-700 flex items-center justify-center gap-1.5">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+                      </span>
+                      24x7
+                    </div>
                     <div className="text-[10px] text-slate-500 font-medium">108 Hotline</div>
                   </div>
                 </div>
@@ -417,13 +436,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {/* Card 6: Emergency Support */}
           <div
             onClick={() => onNavigate('emergency')}
-            className="group cursor-pointer p-6 rounded-2xl bg-rose-50/60 border border-rose-200 hover:border-rose-500 hover:shadow-lg transition-all"
+            className="group cursor-pointer p-6 rounded-2xl bg-rose-50/60 border border-rose-200 hover:border-rose-500 hover:shadow-lg transition-all relative overflow-hidden"
           >
-            <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <PhoneCall className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform relative">
+              <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-600"></span>
+              </span>
+              <PhoneCall className="w-6 h-6 animate-bounce" />
             </div>
-            <h3 className="text-lg font-bold text-rose-950 mb-2 group-hover:text-rose-700 transition-colors">
-              Emergency Support 108
+            <h3 className="text-lg font-bold text-rose-950 mb-2 group-hover:text-rose-700 transition-colors flex items-center gap-2">
+              <span>Emergency Support 108</span>
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-rose-200/70 text-rose-800 animate-pulse">
+                24x7
+              </span>
             </h3>
             <p className="text-xs text-rose-800 leading-relaxed mb-4">
               Rapid 108/102 contact shortcuts, 24x7 trauma hospital capacities, critical first-aid guides, and verified public alerts.
@@ -437,27 +463,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* Call to action banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-2 text-center md:text-left">
+        <div className="rounded-3xl bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+          {/* Ambient subtle glow */}
+          <div className="absolute top-0 right-0 -mr-10 -mt-10 w-72 h-72 rounded-full bg-teal-400/10 blur-2xl pointer-events-none animate-pulse" />
+
+          <div className="space-y-2 text-center md:text-left relative z-10">
             <h3 className="text-2xl font-bold">Need Medical Guidance or Immediate Support?</h3>
             <p className="text-sm text-teal-200 max-w-xl">
               Get an instant AI symptom assessment, locate verified doctors in your district, or connect with emergency care anytime.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 relative z-10">
             <button
               onClick={() => onNavigate('assessment')}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-md flex items-center justify-center gap-2 group"
             >
-              <Activity className="w-4 h-4 text-teal-700" />
-              Assess Symptoms Now
+              <Activity className="w-4 h-4 text-teal-700 animate-pulse" />
+              <span>Assess Symptoms Now</span>
             </button>
             <button
               onClick={() => onNavigate('emergency')}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-500 transition-colors shadow-md flex items-center justify-center gap-2"
+              className="relative w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-500 transition-colors shadow-md flex items-center justify-center gap-2 group ring-2 ring-rose-400/40"
             >
-              <PhoneCall className="w-4 h-4" />
-              Emergency 108
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-200 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              <PhoneCall className="w-4 h-4 animate-bounce" />
+              <span>Emergency 108</span>
             </button>
           </div>
         </div>
