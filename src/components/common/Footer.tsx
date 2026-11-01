@@ -32,11 +32,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">
-            <div className="flex items-center gap-2 text-white font-extrabold text-xl">
+            <div className="flex items-center gap-2.5 text-white font-extrabold text-xl">
               <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white">
                 <HeartPulse className="w-5 h-5" />
               </div>
-              <span>Raah<span className="text-teal-400">saathi</span></span>
+              <span className="text-2xl font-black tracking-tight">RAAH<span className="text-teal-400">SAATHI</span></span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               “Your Companion on the Road to Better Health.”

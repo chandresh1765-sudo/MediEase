@@ -42,6 +42,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Headlines & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              {/* Brand Identity Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shadow-xs">
+                <HeartPulse className="w-4 h-4 text-teal-600" />
+                <span className="tracking-wide">
+                  <strong className="font-black text-slate-900">RAAH<span className="text-teal-700">SAATHI</span></strong> • Healthcare Access & Emergency Support
+                </span>
+              </div>
+
               {/* Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
                 Your Health Journey, <br />

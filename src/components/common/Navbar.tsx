@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Portal Switcher & 24x7 Helpline */}
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-teal-400 font-semibold hidden md:inline flex items-center gap-1.5 text-[11px]">
+            <span className="text-teal-400 font-semibold hidden md:inline-flex items-center gap-1.5 text-[11px]">
               <PhoneCall className="w-3 h-3 text-rose-400" />
               24x7 Emergency: 108
             </span>
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 gap-3 lg:gap-4 xl:gap-6">
           {/* Logo */}
           <div
             onClick={() => onNavigate('home')}
@@ -170,20 +170,23 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform shrink-0">
               <HeartPulse className="w-6 h-6" />
             </div>
-            <div>
+            <div className="flex flex-col justify-center">
               <div className="flex items-center gap-2">
-                <span className="text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
-                  Raah<span className="text-teal-700">saathi</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 whitespace-nowrap leading-none">
+                  RAAH<span className="text-teal-600">SAATHI</span>
+                </span>
+                <span className="text-[9px] font-extrabold tracking-wider uppercase bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200 hidden sm:inline-block">
+                  Healthcare
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium hidden 2xl:block whitespace-nowrap">
+              <p className="text-[11px] text-slate-500 font-medium hidden md:block whitespace-nowrap mt-1 leading-none">
                 Your Companion on the Road to Better Health
               </p>
             </div>
           </div>
 
-          {/* Desktop Navigation Links - pulled slightly to left for balanced frame alignment */}
-          <nav className="hidden lg:flex items-center lg:-translate-x-4 xl:-translate-x-7 bg-slate-50/90 px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-xs transition-transform">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center bg-slate-50/90 px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-xs shrink-0">
             <button
               onClick={() => onNavigate('home')}
               className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
