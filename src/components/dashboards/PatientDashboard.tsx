@@ -41,8 +41,7 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
     prescriptions,
     orders,
     maternalRecord,
-    healthAlerts,
-    setShowGuidedTour
+    healthAlerts
   } = useApp();
 
   const [activeTelemedApt, setActiveTelemedApt] = useState<Appointment | null>(null);

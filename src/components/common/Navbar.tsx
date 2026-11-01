@@ -12,8 +12,6 @@ import {
   LayoutDashboard,
   Bell,
   MapPin,
-  RefreshCw,
-  Compass,
   Menu,
   X,
   UserCheck,
@@ -34,9 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     selectedLocation,
     setSelectedLocation,
     notifications,
-    markNotificationRead,
-    setShowGuidedTour,
-    resetAllDemoData
+    markNotificationRead
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -129,10 +125,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
           </div>
 
-          {/* Right actions: Location + Care Journey Guide */}
+          {/* Right actions: Location Selector */}
           <div className="flex items-center gap-2.5 flex-wrap ml-auto">
             {/* Location selector */}
-            <div className="flex items-center gap-1 text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700">
+            <div className="flex items-center gap-1 text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">
               <MapPin className="w-3.5 h-3.5 text-teal-400" />
               <select
                 value={selectedLocation}
@@ -146,15 +142,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 ))}
               </select>
             </div>
-
-            {/* How It Works Trigger */}
-            <button
-              onClick={() => setShowGuidedTour(true)}
-              className="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-semibold px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-xs transition-all"
-            >
-              <Compass className="w-3.5 h-3.5" />
-              <span>How It Works</span>
-            </button>
           </div>
         </div>
       </div>

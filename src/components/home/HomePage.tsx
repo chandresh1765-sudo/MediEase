@@ -26,7 +26,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const { doctors, pharmacies, setShowGuidedTour, selectedLocation } = useApp();
+  const { doctors, pharmacies, selectedLocation } = useApp();
 
   const verifiedDoctorsCount = doctors.filter((d) => d.verificationStatus === 'verified').length;
   const verifiedPharmaciesCount = pharmacies.filter((p) => p.verificationStatus === 'verified').length;
