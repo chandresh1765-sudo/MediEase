@@ -42,12 +42,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Headlines & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 border border-teal-300 text-teal-900 text-xs font-semibold shadow-xs">
-                <Award className="w-4 h-4 text-teal-700" />
-                <span>AI-Assisted Digital Healthcare Platform</span>
-              </div>
-
               {/* Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
                 Your Health Journey, <br />
@@ -61,9 +55,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Get AI-assisted health guidance, discover verified local healthcare providers, book consultations, manage prescriptions, and find prescribed medicines through one integrated platform.
               </p>
 
-              {/* Location pill */}
+              {/* Location pill with live pulsing beacon */}
               <div className="flex items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
-                <MapPin className="w-4 h-4 text-teal-600" />
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                </span>
+                <MapPin className="w-3.5 h-3.5 text-teal-600" />
                 <span>Serving Region: <strong>{selectedLocation}</strong></span>
               </div>
 
@@ -71,11 +69,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <button
                   onClick={() => onNavigate('assessment')}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-teal-700/25 transition-all hover:scale-[1.02]"
+                  className="relative w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-teal-700/25 transition-all hover:scale-[1.02] group"
                 >
-                  <Activity className="w-5 h-5 text-teal-200" />
-                  Assess My Symptoms
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                  </span>
+                  <Activity className="w-5 h-5 text-teal-200 animate-pulse" />
+                  <span>Assess My Symptoms</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </button>
 
                 <button
@@ -84,17 +86,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 >
                   <Stethoscope className="w-5 h-5 text-teal-700" />
                   Find a Doctor
-                </button>
-              </div>
-
-              {/* Care Journey Guide Trigger */}
-              <div className="pt-2">
-                <button
-                  onClick={() => setShowGuidedTour(true)}
-                  className="w-full sm:w-auto inline-flex items-center gap-2 text-xs font-semibold text-teal-900 bg-teal-100/70 hover:bg-teal-200/80 px-4 py-2 rounded-lg border border-teal-300 transition-colors"
-                >
-                  <Compass className="w-4 h-4 text-teal-700" />
-                  <span>Explore How Raahsaathi Works</span>
                 </button>
               </div>
             </div>
@@ -243,81 +234,65 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Rural & Semi-Urban Relevance Section */}
       <section className="bg-slate-900 text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-semibold">
-                <Users className="w-3.5 h-3.5" />
-                <span>Empowering Grassroots Healthcare</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                Designed for Rural and Semi-Urban Realities
-              </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                In districts like Sehore and Raisen, patients often travel 30+ kilometres without knowing if a doctor is available or if pharmacies have essential fever, maternal, or antibiotic medicines. Raahsaathi bridges this critical gap.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
-                    <Baby className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm">ASHA Sahayogini Connectivity</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Tracks antenatal care and immunization schedules linked directly to local frontline health workers.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
-                    <Pill className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm">Pradhan Mantri Jan Aushadhi</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Highlights low-cost generic substitutes and reported inventory at government dispensaries.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
-                    <PhoneCall className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm">102 Janani & 108 Emergency</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      One-click dispatch for maternal complications, snake bites, and severe dehydrations.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm">Zero Quackery Enforcement</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Only state medical council verified doctors are permitted to consult and issue digital prescriptions.
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <div className="max-w-4xl space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/60 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+              <Users className="w-3.5 h-3.5" />
+              <span>Empowering Grassroots Healthcare</span>
             </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Designed for Rural and Semi-Urban Realities
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              In districts like Sehore and Raisen, patients often travel 30+ kilometres without knowing if a doctor is available or if pharmacies have essential fever, maternal, or antibiotic medicines. Raahsaathi bridges this critical gap.
+            </p>
 
-            {/* Quote Card */}
-            <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-6 border border-slate-700 space-y-4">
-              <div className="text-teal-400 font-bold text-xs uppercase tracking-wider">
-                Innovation Impact Summary
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                  <Baby className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm">ASHA Sahayogini Connectivity</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Tracks antenatal care and immunization schedules linked directly to local frontline health workers.
+                  </p>
+                </div>
               </div>
-              <blockquote className="text-sm italic text-slate-200 leading-relaxed border-l-2 border-teal-500 pl-4">
-                “Raahsaathi prevents unnecessary travel for rural families, reduces dangerous delayed emergency visits, and establishes a transparent medicine supply chain.”
-              </blockquote>
-              <div className="pt-2 text-xs text-slate-400">
-                <p className="font-semibold text-white">Raahsaathi Healthcare Impact Assessment</p>
-                <p>Universal Healthcare Access & Good Health</p>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                  <Pill className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm">Pradhan Mantri Jan Aushadhi</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Highlights low-cost generic substitutes and reported inventory at government dispensaries.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                  <PhoneCall className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm">102 Janani & 108 Emergency</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    One-click dispatch for maternal complications, snake bites, and severe dehydrations.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-teal-800/80 text-teal-300 shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm">Zero Quackery Enforcement</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Only state medical council verified doctors are permitted to consult and issue digital prescriptions.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

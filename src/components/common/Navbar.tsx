@@ -182,8 +182,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center bg-slate-50/90 px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-xs">
+          {/* Desktop Navigation Links - pulled slightly to left for balanced frame alignment */}
+          <nav className="hidden lg:flex items-center lg:-translate-x-4 xl:-translate-x-7 bg-slate-50/90 px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-xs transition-transform">
             <button
               onClick={() => onNavigate('home')}
               className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
@@ -281,6 +281,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   : 'text-rose-600 hover:bg-rose-50'
               }`}
             >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+              </span>
               <PhoneCall className="w-4 h-4 shrink-0 animate-bounce" />
               <span className="whitespace-nowrap">Emergency 108</span>
             </button>

@@ -24,11 +24,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
             </div>
           </div>
-
-          <div className="flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 text-xs">
-            <span className="text-teal-400 font-semibold">Primary Target:</span>
-            <span>Rural & Semi-Urban Healthcare Access in Madhya Pradesh</span>
-          </div>
         </div>
       </div>
 
