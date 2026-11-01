@@ -45,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 border border-teal-300 text-teal-900 text-xs font-semibold shadow-xs">
                 <Award className="w-4 h-4 text-teal-700" />
-                <span>Anveshana Innovation Project • SDG 3 Good Health</span>
+                <span>AI-Assisted Digital Healthcare Platform</span>
               </div>
 
               {/* Headline */}
@@ -94,7 +94,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   className="w-full sm:w-auto inline-flex items-center gap-2 text-xs font-semibold text-teal-900 bg-teal-100/70 hover:bg-teal-200/80 px-4 py-2 rounded-lg border border-teal-300 transition-colors"
                 >
                   <Compass className="w-4 h-4 text-teal-700" />
-                  <span>Competition Judges: Click here for the 17-Step Guided Innovation Scenario</span>
+                  <span>Explore the 17-Step Guided Healthcare Journey</span>
                 </button>
               </div>
             </div>
@@ -185,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
           <div className="text-xs font-bold uppercase tracking-wider text-teal-700">
-            Anveshana Core Innovation Workflow
+            Raahsaathi Integrated Care Workflow
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Connecting Every Step from Symptom to Cure
@@ -319,8 +319,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 “Raahsaathi prevents unnecessary travel for rural families, reduces dangerous delayed emergency visits, and establishes a transparent medicine supply chain.”
               </blockquote>
               <div className="pt-2 text-xs text-slate-400">
-                <p className="font-semibold text-white">Anveshana Innovation Project Assessment</p>
-                <p>SDG 3: Good Health and Well-being Target 3.8</p>
+                <p className="font-semibold text-white">Raahsaathi Healthcare Impact Assessment</p>
+                <p>Universal Healthcare Access & Good Health</p>
               </div>
             </div>
           </div>

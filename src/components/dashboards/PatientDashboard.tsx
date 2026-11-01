@@ -66,7 +66,7 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
               <span className="text-xs uppercase tracking-wider font-semibold bg-teal-600/70 text-teal-100 px-2.5 py-0.5 rounded-full border border-teal-400/30">
                 Patient Portal
               </span>
-              <span className="text-xs text-teal-300">Anveshana Demo User</span>
+              <span className="text-xs text-teal-300">Verified Patient Account</span>
             </div>
             <h1 className="text-2xl font-black">Welcome, {currentUser.name}</h1>
             <p className="text-xs text-slate-300 flex items-center gap-1.5">
@@ -399,7 +399,7 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
           <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-teal-400">
               <Sparkles className="w-4 h-4" />
-              <span>Anveshana Competition Reviewer:</span>
+              <span>Multi-Role Exploration Guide:</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
               To test the doctor consultation experience, switch to <strong>Dr. Rajesh Verma (Doctor Role)</strong> in the top bar to inspect patient records and issue a new digital prescription!

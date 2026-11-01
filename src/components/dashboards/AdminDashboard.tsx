@@ -409,7 +409,7 @@ export const AdminDashboard: React.FC = () => {
               Prototype Demonstration Data Management
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-              During competition demonstrations and judge evaluations, you can reset all appointments, prescriptions, stock quantities, and verification requests to the pristine demonstration default.
+              During system testing and workflow verification, you can reset all appointments, prescriptions, stock quantities, and verification requests to the pristine demonstration default.
             </p>
 
             <button

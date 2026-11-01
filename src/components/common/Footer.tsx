@@ -17,10 +17,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <div>
               <div className="font-bold text-white text-base">
-                Anveshana Innovation Project 2026
+                Raahsaathi Digital Healthcare System
               </div>
               <div className="text-xs text-teal-400 font-medium">
-                Targeting UN Sustainable Development Goal 3: Good Health and Well-being
+                Dedicated to Universal Healthcare Access and Community Well-being
               </div>
             </div>
           </div>
@@ -169,16 +169,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Raahsaathi AI provides triage navigation guidance based on clinical algorithms. It does not provide definitive medical diagnoses, issue independent prescriptions, or substitute for professional medical care. In case of acute medical emergencies, immediately dial 108 or proceed to the nearest emergency department.
             </p>
             <p className="text-[10px] text-slate-500">
-              Prototype developed for demonstration purposes under Anveshana Innovation guidelines.
+              Developed as a connected digital platform for integrated healthcare access and emergency response.
             </p>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 Raahsaathi Healthcare Access Platform. Built for Anveshana Innovation Project.</p>
+          <p>© 2026 Raahsaathi Healthcare Access Platform. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <span>SDG 3: Good Health & Well-being</span>
+            <span>Good Health & Well-being</span>
             <span>•</span>
             <span>Bhopal & Sehore District Health Pilot</span>
           </div>

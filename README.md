@@ -1,8 +1,7 @@
 # Raahsaathi: AI-Assisted Healthcare Access & Emergency Support System
 
 > **“Your Companion on the Road to Better Health”**  
-> **Project Context:** Anveshana Innovation Project  
-> **Theme:** UN Sustainable Development Goal 3 (SDG 3) — Good Health and Well-being  
+> **Platform:** AI-Assisted Healthcare Access & Emergency Support System  
 > **Target Audience:** Patients, rural & semi-urban communities, doctors, hospitals, clinics, pharmacies, and state healthcare administrators.
 
 ---
@@ -93,7 +92,7 @@ A top demo toolbar allows judges to switch instantaneously between all 5 stakeho
 
 ## 5. Demonstration Walkthrough Scenario (17 Steps)
 
-To demonstrate the full end-to-end integration during the Anveshana competition evaluation:
+To experience the complete end-to-end integration workflow:
 1. Click the **"17-Step Master Demo"** button on the top navigation bar.
 2. The modal guides you through the full sequence:
    - **Step 1–4**: Patient enters symptoms (Fever, Cough, 3 days); AI triage outputs educational guidance and recommends an Internal Medicine specialist.
@@ -127,4 +126,4 @@ To demonstrate the full end-to-end integration during the Anveshana competition 
 - **Responsive Design**: Mobile, Tablet, and Desktop optimized
 
 ---
-*Built for the Anveshana Innovation Competition — Advancing SDG 3: Good Health and Well-being.*
+*Raahsaathi — AI-Assisted Healthcare Access & Emergency Support System.*

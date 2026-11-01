@@ -28,7 +28,7 @@ export const DEMO_STORY_STEPS = [
     role: 'patient',
     category: 'Landing & Discovery',
     icon: Compass,
-    description: 'Patient lands on Raahsaathi, designed for Anveshana (SDG 3). The platform connects symptom assessment with verified local doctors and controlled medicine access in rural and urban Madhya Pradesh.',
+    description: 'Patient lands on Raahsaathi. The platform connects symptom assessment with verified local doctors and controlled medicine access in rural and urban Madhya Pradesh.',
     actionText: 'Go to Home Screen'
   },
   {
@@ -247,11 +247,11 @@ export const GuidedTourModal: React.FC<GuidedTourModalProps> = ({ onNavigate }) 
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs uppercase tracking-wider font-semibold bg-teal-600/60 text-teal-100 px-2.5 py-0.5 rounded-full border border-teal-400/30">
-                  Anveshana Innovation Scenario
+                  Interactive Care Journey
                 </span>
-                <span className="text-xs text-teal-200">SDG 3 Health</span>
+                <span className="text-xs text-teal-200">Connected Healthcare</span>
               </div>
-              <h2 className="text-xl font-bold mt-1">Raahsaathi 17-Step Master Demonstration</h2>
+              <h2 className="text-xl font-bold mt-1">Raahsaathi 17-Step Healthcare Workflow</h2>
             </div>
           </div>
           <button

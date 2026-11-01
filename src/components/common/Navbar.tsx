@@ -177,11 +177,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   Raah<span className="text-teal-700">saathi</span>
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200">
-                  SDG 3
+                  Healthcare
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
-                Road to Better Health • Anveshana
+                Your Companion on the Road to Better Health
               </p>
             </div>
           </div>

@@ -57,7 +57,7 @@ export const MaternalChildPage: React.FC<MaternalChildPageProps> = ({ onNavigate
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-1">
             <Baby className="w-3.5 h-3.5" />
-            <span>Module 6 • Maternal & Child Healthcare (SDG 3 Target 3.1 & 3.2)</span>
+            <span>Module 6 • Maternal & Child Healthcare (ANC & UIP)</span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Mother & Child Care Portal
