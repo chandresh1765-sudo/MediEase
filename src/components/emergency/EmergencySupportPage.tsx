@@ -85,7 +85,7 @@ export const EmergencySupportPage: React.FC = () => {
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">
           <PhoneCall className="w-3.5 h-3.5" />
-          <span>Module 7 • 24x7 Emergency Response System</span>
+          <span>24x7 Emergency Response System</span>
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
           Emergency Support & Health Alerts

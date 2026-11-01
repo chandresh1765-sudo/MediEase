@@ -817,7 +817,7 @@ export const INITIAL_MATERNAL_RECORD: MaternalHealthRecord = {
 export const INITIAL_CHILD_RECORD: ChildHealthRecord = {
   id: 'mch-child-001',
   patientId: 'user-patient-1',
-  childName: 'Aarav Sharma (Sample Child Profile)',
+  childName: 'Aarav Sharma',
   dob: '2025-06-10',
   gender: 'male',
   birthWeightKg: 3.1,

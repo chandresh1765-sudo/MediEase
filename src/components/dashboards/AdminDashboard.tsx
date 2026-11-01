@@ -406,10 +406,10 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
             <h3 className="font-bold text-base text-slate-900">
-              Prototype Demonstration Data Management
+              Healthcare Network State & Registry Maintenance
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-              During system testing and workflow verification, you can reset all appointments, prescriptions, stock quantities, and verification requests to the pristine demonstration default.
+              Restore baseline network registry records, clear transaction cache partitions, and maintain data synchronization across local clinics and pharmacies.
             </p>
 
             <button
@@ -417,7 +417,7 @@ export const AdminDashboard: React.FC = () => {
               className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors"
             >
               <RotateCcw className="w-4 h-4 text-teal-400" />
-              Reset All Demonstration State to Default Seed
+              Reset System State to Baseline Registry
             </button>
           </div>
         </div>

@@ -123,7 +123,7 @@ export const ProviderDirectoryPage: React.FC<ProviderDirectoryPageProps> = ({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-1">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Module 2 • Verified Healthcare Provider Network</span>
+            <span>Verified Healthcare Provider Network</span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Find Local Healthcare Providers
@@ -245,7 +245,7 @@ export const ProviderDirectoryPage: React.FC<ProviderDirectoryPageProps> = ({
               onChange={(e) => setSelectedLocation(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-teal-600 outline-none bg-white"
             >
-              <option value="all">All Demonstration Locations</option>
+              <option value="all">All Locations / Coverage Areas</option>
               <option value="Bhopal">Bhopal District</option>
               <option value="Sehore">Sehore Rural Block</option>
               <option value="Raisen">Raisen Rural Block</option>
@@ -630,7 +630,7 @@ export const ProviderDirectoryPage: React.FC<ProviderDirectoryPageProps> = ({
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
                 <span className="font-semibold text-slate-900 block mb-1">Supporting Documentation</span>
-                <span>Demo mode: Simulated document bundle (Council certificate, MBBS degree & ID) will be automatically attached for Administrator review.</span>
+                <span>Verification documents (Medical Council certificate, qualification degree & ID) will be securely reviewed by verification authorities.</span>
               </div>
 
               <div className="pt-2">

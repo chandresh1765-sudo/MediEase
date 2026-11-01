@@ -89,7 +89,7 @@ export const DEMO_STORY_STEPS = [
     category: 'Appointment Booking',
     icon: Stethoscope,
     description: 'Patient picks an in-person slot (Tomorrow at 11:00 AM) and submits the booking with symptoms pre-filled from the AI assessment.',
-    actionText: 'Book Demonstration Appointment'
+    actionText: 'Book In-Person Consultation'
   },
   {
     step: 8,
@@ -251,7 +251,7 @@ export const GuidedTourModal: React.FC<GuidedTourModalProps> = ({ onNavigate }) 
                 </span>
                 <span className="text-xs text-teal-200">Connected Healthcare</span>
               </div>
-              <h2 className="text-xl font-bold mt-1">Raahsaathi 17-Step Healthcare Workflow</h2>
+              <h2 className="text-xl font-bold mt-1">Raahsaathi Connected Care Journey</h2>
             </div>
           </div>
           <button

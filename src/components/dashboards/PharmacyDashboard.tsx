@@ -121,7 +121,7 @@ export const PharmacyDashboard: React.FC = () => {
 
           {pharmOrders.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
-              No orders received yet. Place an order from the patient account to test fulfillment.
+              No orders received yet. Active medicine orders with verified doctor prescriptions will appear here.
             </div>
           ) : (
             <div className="space-y-4">

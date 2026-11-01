@@ -146,7 +146,7 @@ export const TelemedicineRoomModal: React.FC<TelemedicineRoomModalProps> = ({
               </div>
 
               <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
-                During this demonstration session, the doctor can prescribe medications directly into your Prescription Vault.
+                During this consultation session, the doctor can prescribe medications directly into your Prescription Vault.
               </div>
             </div>
           </div>

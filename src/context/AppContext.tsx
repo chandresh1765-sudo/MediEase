@@ -248,7 +248,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const newUser = DEMO_USERS[role];
     if (newUser) {
       setCurrentUser(newUser);
-      showToast(`Switched view to demo account: ${newUser.name} (${role.toUpperCase()})`, 'info');
+      showToast(`Switched active portal to: ${newUser.name} (${role.toUpperCase()})`, 'info');
     }
   };
 

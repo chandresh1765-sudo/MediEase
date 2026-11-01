@@ -139,7 +139,7 @@ export const SymptomAssessmentPage: React.FC<SymptomAssessmentPageProps> = ({
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Module 1 • Clinical Decision Support Engine</span>
+          <span>AI Clinical Guidance & Safety Triage</span>
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
           AI-Assisted Symptom Assessment
@@ -237,7 +237,7 @@ export const SymptomAssessmentPage: React.FC<SymptomAssessmentPageProps> = ({
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-teal-600 focus:ring-1 focus:ring-teal-600 outline-none bg-white"
               >
                 <option value="less_than_24h">Less than 24 Hours</option>
-                <option value="1_to_3_days">1 to 3 Days (Sample Demo)</option>
+                <option value="1_to_3_days">1 to 3 Days</option>
                 <option value="4_to_7_days">4 to 7 Days</option>
                 <option value="1_to_2_weeks">1 to 2 Weeks</option>
                 <option value="more_than_2_weeks">More than 2 Weeks</option>
@@ -460,14 +460,8 @@ export const SymptomAssessmentPage: React.FC<SymptomAssessmentPageProps> = ({
                   </span>
                   <span className="text-xs text-white/80">Triage Score: {result.riskScore}/100</span>
                 </div>
-                <h3 className="text-xl font-extrabold mt-1">Structured AI Health Guidance</h3>
+                <h3 className="text-xl font-extrabold mt-1">Structured Health Guidance</h3>
               </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs bg-white/20 text-white px-3 py-1.5 rounded-lg font-medium border border-white/20">
-                Simulated AI Clinical Model
-              </span>
             </div>
           </div>
 

@@ -395,20 +395,21 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
             </button>
           </div>
 
-          {/* Demonstration Scenario Helper Card */}
-          <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-teal-400">
-              <Sparkles className="w-4 h-4" />
-              <span>Multi-Role Exploration Guide:</span>
+          {/* Patient Support & Emergency Card */}
+          <div className="bg-gradient-to-br from-teal-900 to-slate-900 text-white rounded-2xl p-6 border border-teal-800/60 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-teal-300">
+              <ShieldCheck className="w-4 h-4 text-teal-400" />
+              <span>24x7 Citizen Health Support</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              To test the doctor consultation experience, switch to <strong>Dr. Rajesh Verma (Doctor Role)</strong> in the top bar to inspect patient records and issue a new digital prescription!
+              Need assistance with doctor appointments, prescription verification, or local pharmacy stock? Contact our 24x7 helpline.
             </p>
             <button
-              onClick={() => setShowGuidedTour(true)}
-              className="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-xs transition-all"
+              onClick={() => onNavigate('emergency')}
+              className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5"
             >
-              Launch 17-Step Guided Tour
+              <PhoneCall className="w-3.5 h-3.5" />
+              Emergency Support & Helpline 108
             </button>
           </div>
         </div>

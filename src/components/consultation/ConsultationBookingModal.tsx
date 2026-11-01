@@ -129,7 +129,7 @@ export const ConsultationBookingModal: React.FC<ConsultationBookingModalProps> =
                 }`}
               >
                 <Video className="w-4 h-4 text-teal-700" />
-                <span className="text-xs">Video Demo</span>
+                <span className="text-xs">Video Call</span>
               </button>
 
               <button

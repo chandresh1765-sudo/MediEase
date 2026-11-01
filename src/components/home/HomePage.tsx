@@ -61,10 +61,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Get AI-assisted health guidance, discover verified local healthcare providers, book consultations, manage prescriptions, and find prescribed medicines through one integrated platform.
               </p>
 
-              {/* Demonstration location pill */}
+              {/* Location pill */}
               <div className="flex items-center justify-center lg:justify-start gap-2 text-xs text-slate-500">
                 <MapPin className="w-4 h-4 text-teal-600" />
-                <span>Active Demonstration Region: <strong>{selectedLocation}</strong></span>
+                <span>Serving Region: <strong>{selectedLocation}</strong></span>
               </div>
 
               {/* Primary Buttons */}
@@ -87,14 +87,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </button>
               </div>
 
-              {/* Master Tour Trigger Banner */}
+              {/* Care Journey Guide Trigger */}
               <div className="pt-2">
                 <button
                   onClick={() => setShowGuidedTour(true)}
                   className="w-full sm:w-auto inline-flex items-center gap-2 text-xs font-semibold text-teal-900 bg-teal-100/70 hover:bg-teal-200/80 px-4 py-2 rounded-lg border border-teal-300 transition-colors"
                 >
                   <Compass className="w-4 h-4 text-teal-700" />
-                  <span>Explore the 17-Step Guided Healthcare Journey</span>
+                  <span>Explore How Raahsaathi Works</span>
                 </button>
               </div>
             </div>
@@ -109,12 +109,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     </div>
                     <div>
                       <div className="font-bold text-slate-900 text-sm">Raahsaathi Care Flow</div>
-                      <div className="text-[10px] text-teal-700 font-semibold uppercase">Real-Time Innovation Chain</div>
+                      <div className="text-[10px] text-teal-700 font-semibold uppercase">Connected Care Journey</div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">
-                    Active System
-                  </span>
                 </div>
 
                 {/* Vertical Step Nodes */}
@@ -327,14 +324,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Interactive Module Grid */}
+      {/* Interactive Services Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Explore Raahsaathi Integrated Modules
+            Explore Healthcare Services
           </h2>
           <p className="text-sm text-slate-600">
-            Click any module below to interact with the working prototype.
+            Access our integrated health guidance, provider network, digital records, and emergency services.
           </p>
         </div>
 
@@ -459,18 +456,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-bold">Ready to Experience the Complete Workflow?</h3>
+            <h3 className="text-2xl font-bold">Need Medical Guidance or Immediate Support?</h3>
             <p className="text-sm text-teal-200 max-w-xl">
-              Switch roles to Doctor, Pharmacy, or Administrator anytime from the top bar to inspect how consultations, prescriptions, and orders sync in real time.
+              Get an instant AI symptom assessment, locate verified doctors in your district, or connect with emergency care anytime.
             </p>
           </div>
-          <button
-            onClick={() => setShowGuidedTour(true)}
-            className="px-6 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-md shrink-0 flex items-center gap-2"
-          >
-            <Compass className="w-4 h-4 text-teal-700" />
-            Start Guided Tour
-          </button>
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+            <button
+              onClick={() => onNavigate('assessment')}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-md flex items-center justify-center gap-2"
+            >
+              <Activity className="w-4 h-4 text-teal-700" />
+              Assess Symptoms Now
+            </button>
+            <button
+              onClick={() => onNavigate('emergency')}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-500 transition-colors shadow-md flex items-center justify-center gap-2"
+            >
+              <PhoneCall className="w-4 h-4" />
+              Emergency 108
+            </button>
+          </div>
         </div>
       </section>
     </div>

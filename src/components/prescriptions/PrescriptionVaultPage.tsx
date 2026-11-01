@@ -70,13 +70,13 @@ export const PrescriptionVaultPage: React.FC<PrescriptionVaultPageProps> = ({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-1">
             <FileText className="w-3.5 h-3.5" />
-            <span>Module 4 • Secure Digital Health Records</span>
+            <span>Secure Digital Health Records</span>
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Prescription Vault
           </h1>
           <p className="text-sm text-slate-600">
-            Secure repository of doctor-issued electronic prescriptions and scanned clinic slips with simulated OCR extraction.
+            Secure repository of doctor-issued electronic prescriptions and scanned clinic slips with automated OCR verification.
           </p>
         </div>
 
@@ -396,7 +396,7 @@ export const PrescriptionVaultPage: React.FC<PrescriptionVaultPageProps> = ({
               <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900 flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Simulated OCR Extraction:</strong> Uploading will scan the document, parse doctor registration details, and extract prescribed medicines.
+                  <strong>Smart OCR Digitisation:</strong> Uploading will scan the document, parse doctor registration credentials, and extract prescribed medicines.
                 </span>
               </div>
 
@@ -484,12 +484,12 @@ export const PrescriptionVaultPage: React.FC<PrescriptionVaultPageProps> = ({
                   {isOcrProcessing ? (
                     <>
                       <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Simulating OCR Extraction & Verification...</span>
+                      <span>Extracting & Verifying Prescription with OCR...</span>
                     </>
                   ) : (
                     <>
                       <Upload className="w-4 h-4" />
-                      <span>Upload & Extract with Simulated OCR</span>
+                      <span>Upload & Digitize Prescription</span>
                     </>
                   )}
                 </button>

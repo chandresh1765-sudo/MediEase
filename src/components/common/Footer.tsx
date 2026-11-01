@@ -53,10 +53,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Core Modules */}
+          {/* Key Services */}
           <div>
             <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-3">
-              Core Modules
+              Healthcare Services
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('prescriptions')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Prescription Vault & OCR
+                  Prescription Vault & Records
                 </button>
               </li>
               <li>
@@ -110,10 +110,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Demonstration Dashboards */}
+          {/* Portals */}
           <div>
             <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-3">
-              Role Dashboards
+              Role Portals
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
@@ -121,7 +121,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('patient-dashboard')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Patient Dashboard (Ananya Sharma)
+                  Patient Portal
                 </button>
               </li>
               <li>
@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('doctor-dashboard')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Doctor Portal (Dr. Rajesh Verma, MD)
+                  Doctor Portal
                 </button>
               </li>
               <li>
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('hospital-dashboard')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Hospital Dashboard (Bhopal Memorial CHC)
+                  Hospital & CHC Portal
                 </button>
               </li>
               <li>
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('pharmacy-dashboard')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Pharmacy Portal (Sanjeevani Medicos)
+                  Pharmacy Portal
                 </button>
               </li>
               <li>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('admin-dashboard')}
                   className="hover:text-teal-400 transition-colors"
                 >
-                  Health Directorate Admin Portal
+                  Health Administration Portal
                 </button>
               </li>
             </ul>
