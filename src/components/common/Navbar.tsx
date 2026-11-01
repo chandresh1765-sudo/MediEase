@@ -166,109 +166,127 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           {/* Logo */}
           <div
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-3 cursor-pointer group shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform shrink-0">
               <HeartPulse className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xl font-extrabold tracking-tight text-slate-900">
+                <span className="text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
                   Raah<span className="text-teal-700">saathi</span>
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200 whitespace-nowrap">
                   Healthcare
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
+              <p className="text-[11px] text-slate-500 font-medium hidden 2xl:block whitespace-nowrap">
                 Your Companion on the Road to Better Health
               </p>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center bg-slate-50/90 px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-xs">
             <button
               onClick={() => onNavigate('home')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                 currentPage === 'home'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
               Home
             </button>
 
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
+
             <button
               onClick={() => onNavigate('assessment')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors ${
                 currentPage === 'assessment'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
-              <Activity className="w-4 h-4 text-teal-600" />
-              AI Assessment
+              <Activity className={`w-4 h-4 shrink-0 ${currentPage === 'assessment' ? 'text-teal-100' : 'text-teal-600'}`} />
+              <span className="whitespace-nowrap">AI Assessment</span>
             </button>
+
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
 
             <button
               onClick={() => onNavigate('providers')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors ${
                 currentPage === 'providers'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
-              <Stethoscope className="w-4 h-4 text-teal-600" />
-              Find a Doctor
+              <Stethoscope className={`w-4 h-4 shrink-0 ${currentPage === 'providers' ? 'text-teal-100' : 'text-teal-600'}`} />
+              <span className="whitespace-nowrap">Find a Doctor</span>
             </button>
+
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
 
             <button
               onClick={() => onNavigate('medicines')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors ${
                 currentPage === 'medicines'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
-              <Pill className="w-4 h-4 text-teal-600" />
-              Medicines
+              <Pill className={`w-4 h-4 shrink-0 ${currentPage === 'medicines' ? 'text-teal-100' : 'text-teal-600'}`} />
+              <span className="whitespace-nowrap">Medicines</span>
             </button>
+
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
 
             <button
               onClick={() => onNavigate('prescriptions')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors ${
                 currentPage === 'prescriptions'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
-              <FileText className="w-4 h-4 text-teal-600" />
-              Prescriptions
+              <FileText className={`w-4 h-4 shrink-0 ${currentPage === 'prescriptions' ? 'text-teal-100' : 'text-teal-600'}`} />
+              <span className="whitespace-nowrap">Prescriptions</span>
             </button>
+
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
 
             <button
               onClick={() => onNavigate('maternal-child')}
-              className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors ${
                 currentPage === 'maternal-child'
-                  ? 'bg-teal-50 text-teal-800 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-teal-700 text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white'
               }`}
             >
-              <Baby className="w-4 h-4 text-teal-600" />
-              Mother & Child
+              <Baby className={`w-4 h-4 shrink-0 ${currentPage === 'maternal-child' ? 'text-teal-100' : 'text-teal-600'}`} />
+              <span className="whitespace-nowrap">Mother & Child</span>
             </button>
+
+            {/* Separator line */}
+            <div className="h-4 w-px bg-slate-300 mx-1 shrink-0" aria-hidden="true" />
 
             <button
               onClick={() => onNavigate('emergency')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-all ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all ${
                 currentPage === 'emergency'
-                  ? 'bg-rose-600 text-white shadow-sm'
+                  ? 'bg-rose-600 text-white shadow-xs'
                   : 'text-rose-600 hover:bg-rose-50'
               }`}
             >
-              <PhoneCall className="w-4 h-4 animate-bounce" />
-              Emergency 108
+              <PhoneCall className="w-4 h-4 shrink-0 animate-bounce" />
+              <span className="whitespace-nowrap">Emergency 108</span>
             </button>
           </nav>
 
@@ -362,13 +380,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 py-2 divide-y divide-slate-100 shadow-xl">
           <button
             onClick={() => {
               onNavigate('home');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap block"
           >
             Home
           </button>
@@ -377,54 +395,60 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               onNavigate('assessment');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <Activity className="w-4 h-4 text-teal-600" /> AI Symptom Assessment
+            <Activity className="w-4 h-4 text-teal-600 shrink-0" />
+            <span className="whitespace-nowrap">AI Symptom Assessment</span>
           </button>
           <button
             onClick={() => {
               onNavigate('providers');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <Stethoscope className="w-4 h-4 text-teal-600" /> Find a Doctor / Hospital
+            <Stethoscope className="w-4 h-4 text-teal-600 shrink-0" />
+            <span className="whitespace-nowrap">Find a Doctor / Hospital</span>
           </button>
           <button
             onClick={() => {
               onNavigate('medicines');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <Pill className="w-4 h-4 text-teal-600" /> Medicines & Pharmacy Stock
+            <Pill className="w-4 h-4 text-teal-600 shrink-0" />
+            <span className="whitespace-nowrap">Medicines & Pharmacy Stock</span>
           </button>
           <button
             onClick={() => {
               onNavigate('prescriptions');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <FileText className="w-4 h-4 text-teal-600" /> Prescription Vault
+            <FileText className="w-4 h-4 text-teal-600 shrink-0" />
+            <span className="whitespace-nowrap">Prescription Vault</span>
           </button>
           <button
             onClick={() => {
               onNavigate('maternal-child');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <Baby className="w-4 h-4 text-teal-600" /> Mother & Child Healthcare
+            <Baby className="w-4 h-4 text-teal-600 shrink-0" />
+            <span className="whitespace-nowrap">Mother & Child Healthcare</span>
           </button>
           <button
             onClick={() => {
               onNavigate('emergency');
               setMobileMenuOpen(false);
             }}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2"
+            className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2 whitespace-nowrap"
           >
-            <PhoneCall className="w-4 h-4" /> Emergency 108 & Health Alerts
+            <PhoneCall className="w-4 h-4 shrink-0 text-rose-600" />
+            <span className="whitespace-nowrap">Emergency 108 & Health Alerts</span>
           </button>
         </div>
       )}
