@@ -17,7 +17,9 @@ import {
   X,
   Phone,
   Sparkles,
-  HeartPulse
+  HeartPulse,
+  Zap,
+  Droplet
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TelemedicineRoomModal } from '../consultation/TelemedicineRoomModal';
@@ -27,6 +29,7 @@ export const DoctorDashboard: React.FC = () => {
     currentUser,
     doctors,
     appointments,
+    urgentDispatches,
     updateAppointmentStatus,
     issueDoctorPrescription,
     showToast
@@ -198,6 +201,78 @@ export const DoctorDashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Priority 1-Click Serious Disease Alerts */}
+      {urgentDispatches.length > 0 && (
+        <div className="bg-rose-50 border-2 border-rose-300 rounded-2xl p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-rose-600 animate-pulse" />
+              <h2 className="text-base font-extrabold text-rose-950">
+                1-Click Priority Care Queue ({urgentDispatches.length})
+              </h2>
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded-full">
+              Saved History Auto-Attached
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            {urgentDispatches.map((disp) => {
+              const linkedApt = appointments.find((a) => a.id === disp.appointmentId);
+              return (
+                <div
+                  key={disp.id}
+                  className="bg-white rounded-xl border border-rose-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                        {disp.requestCode}
+                      </span>
+                      <span className="font-bold text-sm text-slate-900">{disp.patientName}</span>
+                      <span className="text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full flex items-center gap-1">
+                        <Droplet className="w-3 h-3" /> {disp.bloodGroup}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">
+                        Assigned: {disp.matchedDoctorName}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-rose-900">
+                      {disp.conditionName} ({disp.severity})
+                    </p>
+                    <p className="text-[11px] text-slate-600">
+                      <strong>Allergies:</strong> {disp.allergies.join(', ')} • <strong>Vitals:</strong> {disp.lastVitalsSummary}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      <strong>Address:</strong> {disp.address} • <strong>Phone:</strong> {disp.patientPhone}
+                    </p>
+                  </div>
+
+                  {linkedApt && (
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        onClick={() => setActiveTelemedApt(linkedApt)}
+                        className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs"
+                      >
+                        <Video className="w-3.5 h-3.5" />
+                        Join Urgent Video
+                      </button>
+                      <button
+                        onClick={() => setActiveAppointment(linkedApt)}
+                        className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        Issue Rx Now
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Appointment Requests & Queue */}
       <div className="space-y-4">

@@ -16,13 +16,18 @@ import {
   ExternalLink,
   ChevronDown,
   ChevronUp,
-  Info
+  Info,
+  Zap
 } from 'lucide-react';
 
 export const EmergencySupportPage: React.FC = () => {
-  const { emergencyFacilities, healthAlerts } = useApp();
+  const { emergencyFacilities, healthAlerts, patientMedicalHistory, triggerOneClickUrgentCare } = useApp();
 
   const [expandedFirstAid, setExpandedFirstAid] = useState<string | null>('cardiac');
+  const activeCondition =
+    patientMedicalHistory.seriousConditions.find(
+      (c) => c.id === patientMedicalHistory.activeConditionId
+    ) || patientMedicalHistory.seriousConditions[0];
 
   const emergencyHelplines = [
     { number: '108', title: 'State Ambulance & Trauma Dispatch', desc: '24x7 Free Emergency Medical Ambulance Service', bg: 'bg-rose-600', ring: 'ring-rose-500' },
@@ -93,6 +98,29 @@ export const EmergencySupportPage: React.FC = () => {
         <p className="text-sm text-slate-600">
           Instant government helpline shortcuts, verified nearby trauma centres, and immediate first-aid protocols.
         </p>
+      </div>
+
+      {/* One-Click Care Using Saved Medical History */}
+      <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-slate-900 text-white rounded-3xl p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-rose-700">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-rose-200">
+            <HeartPulse className="w-4 h-4 text-rose-300 animate-pulse" />
+            <span>Patient Too Unwell to Fill Forms?</span>
+          </div>
+          <h2 className="text-lg sm:text-xl font-black">
+            1-Click Specialist Consult & Ambulance From Saved History
+          </h2>
+          <p className="text-xs text-rose-100/90 max-w-2xl">
+            Saved Condition: <strong>{activeCondition.conditionName}</strong> • Blood Group: <strong>{patientMedicalHistory.bloodGroup}</strong> • Allergies & Past Prescriptions automatically attached.
+          </p>
+        </div>
+        <button
+          onClick={() => triggerOneClickUrgentCare()}
+          className="px-6 py-3.5 rounded-xl bg-white hover:bg-rose-50 text-rose-900 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shrink-0 transition-all hover:scale-[1.02]"
+        >
+          <Zap className="w-4 h-4 text-rose-600 animate-pulse" />
+          <span>Activate 1-Click Care Now</span>
+        </button>
       </div>
 
       {/* Emergency Helpline Shortcuts */}

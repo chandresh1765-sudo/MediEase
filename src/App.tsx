@@ -13,6 +13,7 @@ import { PrescriptionVaultPage } from './components/prescriptions/PrescriptionVa
 import { MedicineDiscoveryPage } from './components/medicines/MedicineDiscoveryPage';
 import { MaternalChildPage } from './components/maternal/MaternalChildPage';
 import { EmergencySupportPage } from './components/emergency/EmergencySupportPage';
+import { OneClickUrgentCareModal } from './components/emergency/OneClickUrgentCareModal';
 import { PatientDashboard } from './components/dashboards/PatientDashboard';
 import { DoctorDashboard } from './components/dashboards/DoctorDashboard';
 import { HospitalDashboard } from './components/dashboards/HospitalDashboard';
@@ -127,6 +128,9 @@ const AppContent: React.FC = () => {
           onSuccess={handleBookingSuccess}
         />
       )}
+
+      {/* One-Click Priority Care Modal (from Saved Medical History) */}
+      <OneClickUrgentCareModal />
 
       {/* 17-Step Master Demonstration Tour Modal */}
       <GuidedTourModal onNavigate={handleNavigate} />

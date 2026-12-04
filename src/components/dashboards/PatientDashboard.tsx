@@ -20,7 +20,10 @@ import {
   ChevronRight,
   ShieldCheck,
   Building2,
-  Sparkles
+  Sparkles,
+  Zap,
+  HeartPulse,
+  Droplet
 } from 'lucide-react';
 import { TelemedicineRoomModal } from '../consultation/TelemedicineRoomModal';
 
@@ -41,7 +44,10 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
     prescriptions,
     orders,
     maternalRecord,
-    healthAlerts
+    healthAlerts,
+    patientMedicalHistory,
+    setActiveSeriousCondition,
+    triggerOneClickUrgentCare
   } = useApp();
 
   const [activeTelemedApt, setActiveTelemedApt] = useState<Appointment | null>(null);
@@ -49,6 +55,10 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
   const userAppointments = appointments.filter((a) => a.patientId === currentUser.id);
   const userPrescriptions = prescriptions.filter((p) => p.patientId === currentUser.id);
   const userOrders = orders.filter((o) => o.patientId === currentUser.id);
+  const activeSeriousCondition =
+    patientMedicalHistory.seriousConditions.find(
+      (c) => c.id === patientMedicalHistory.activeConditionId
+    ) || patientMedicalHistory.seriousConditions[0];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -78,6 +88,13 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
         {/* Quick Actions in Hero */}
         <div className="flex flex-wrap items-center gap-3">
           <button
+            onClick={() => triggerOneClickUrgentCare()}
+            className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-2 shadow-md transition-all"
+          >
+            <Zap className="w-4 h-4 text-amber-200 animate-pulse" />
+            1-Click Serious Care
+          </button>
+          <button
             onClick={() => onNavigate('assessment')}
             className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all"
           >
@@ -91,6 +108,62 @@ export const PatientDashboard: React.FC<PatientDashboardProps> = ({
             <Stethoscope className="w-4 h-4 text-teal-300" />
             Book Doctor
           </button>
+        </div>
+      </div>
+
+      {/* Saved Serious Condition History & 1-Click Instant Care Panel */}
+      <div className="bg-gradient-to-r from-rose-50 via-white to-teal-50/70 border-2 border-rose-200 rounded-2xl p-5 shadow-xs space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                <HeartPulse className="w-3 h-3 animate-pulse" />
+                Saved Medical History Ready
+              </span>
+              <span className="text-[11px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                <Droplet className="w-3 h-3" /> {patientMedicalHistory.bloodGroup}
+              </span>
+              <span className="text-[11px] text-slate-600 font-medium">
+                Allergies: <strong>{patientMedicalHistory.allergies[0]}</strong>
+              </span>
+            </div>
+            <h2 className="text-base font-extrabold text-slate-900">
+              {activeSeriousCondition.conditionName}
+            </h2>
+            <p className="text-xs text-slate-600 max-w-3xl leading-relaxed">
+              {activeSeriousCondition.clinicalSummary}
+            </p>
+          </div>
+
+          <button
+            onClick={() => triggerOneClickUrgentCare()}
+            className="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-rose-600/20 shrink-0 transition-all hover:scale-[1.02]"
+          >
+            <Zap className="w-4 h-4 text-amber-200" />
+            <span>Get Valid Consult / Medical Care (1 Click)</span>
+          </button>
+        </div>
+
+        <div className="pt-3 border-t border-rose-200/60 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-semibold text-slate-500 mr-1">
+            Conditions on file:
+          </span>
+          {patientMedicalHistory.seriousConditions.map((cond) => {
+            const isSelected = cond.id === activeSeriousCondition.id;
+            return (
+              <button
+                key={cond.id}
+                onClick={() => setActiveSeriousCondition(cond.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  isSelected
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-teal-600'
+                }`}
+              >
+                {cond.conditionName.split('(')[0].trim()}
+              </button>
+            );
+          })}
         </div>
       </div>
 

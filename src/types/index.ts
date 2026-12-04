@@ -357,3 +357,66 @@ export interface PlatformNotification {
   timestamp: string;
   isRead: boolean;
 }
+
+export interface SeriousConditionRecord {
+  id: string;
+  conditionName: string;
+  icdCode?: string;
+  severity: 'Critical' | 'High-Risk Chronic' | 'Moderate Chronic';
+  diagnosedDate: string;
+  recommendedSpecialty: string;
+  primaryDoctorId: string;
+  emergencyHospitalId: string;
+  clinicalSummary: string;
+  currentMedications: string[];
+  warningProtocol: string;
+}
+
+export interface PatientMedicalHistory {
+  patientId: string;
+  age: number;
+  gender: 'male' | 'female' | 'other';
+  bloodGroup: string;
+  allergies: string[];
+  emergencyContact: {
+    name: string;
+    relation: string;
+    phone: string;
+  };
+  lastVitals: {
+    bloodPressure: string;
+    spo2: string;
+    pulseRate: string;
+    temperature: string;
+    recordedAt: string;
+  };
+  seriousConditions: SeriousConditionRecord[];
+  activeConditionId: string;
+}
+
+export interface UrgentCareDispatch {
+  id: string;
+  requestCode: string;
+  patientId: string;
+  patientName: string;
+  patientPhone: string;
+  address: string;
+  conditionId: string;
+  conditionName: string;
+  severity: SeriousConditionRecord['severity'];
+  matchedDoctorId: string;
+  matchedDoctorName: string;
+  matchedDoctorSpecialty: string;
+  doctorRegistrationNumber: string;
+  hospitalId: string;
+  hospitalName: string;
+  serviceMode: 'priority_teleconsult' | 'ambulance_dispatch' | 'home_paramedic';
+  appointmentId: string;
+  attachedHistorySummary: string;
+  attachedPrescriptionNumbers: string[];
+  allergies: string[];
+  bloodGroup: string;
+  lastVitalsSummary: string;
+  status: 'consult_ready' | 'ambulance_dispatched' | 'home_team_en_route' | 'completed';
+  createdAt: string;
+}

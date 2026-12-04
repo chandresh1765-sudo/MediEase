@@ -12,7 +12,8 @@ import {
   ChildHealthRecord,
   EmergencyFacility,
   HealthAlert,
-  ProviderVerificationApplication
+  ProviderVerificationApplication,
+  PatientMedicalHistory
 } from '../types';
 
 export const DEMO_USERS: Record<string, User> = {
@@ -1141,3 +1142,78 @@ export const INITIAL_NOTIFICATIONS = [
     isRead: true
   }
 ];
+
+export const INITIAL_PATIENT_MEDICAL_HISTORY: PatientMedicalHistory = {
+  patientId: 'user-patient-1',
+  age: 26,
+  gender: 'female',
+  bloodGroup: 'B Positive (B+)',
+  allergies: ['Sulfa Drugs (Rash/Anaphylaxis risk)', 'Aspirin (Bronchospasm sensitivity)'],
+  emergencyContact: {
+    name: 'Rohan Sharma',
+    relation: 'Spouse',
+    phone: '+91 98261 44521'
+  },
+  lastVitals: {
+    bloodPressure: '126/82 mmHg',
+    spo2: '95%',
+    pulseRate: '92 bpm',
+    temperature: '100.4 °F',
+    recordedAt: '2026-10-24 (Clinic Checkup)'
+  },
+  activeConditionId: 'cond-resp-1',
+  seriousConditions: [
+    {
+      id: 'cond-resp-1',
+      conditionName: 'Severe Persistent Bronchial Asthma & Recurrent Respiratory Distress',
+      icdCode: 'J45.5',
+      severity: 'Critical',
+      diagnosedDate: '2024-08-14',
+      recommendedSpecialty: 'Pulmonology & Chest Medicine',
+      primaryDoctorId: 'doc-4',
+      emergencyHospitalId: 'hosp-3',
+      clinicalSummary: 'History of acute broncho-spasm exacerbations with SpO2 drops below 94% during viral URTI episodes. Requires immediate bronchodilator/oxygen assessment if breathless.',
+      currentMedications: ['Montair LC (Montelukast + Levocetirizine)', 'Salbutamol Rescue Inhaler PRN', 'Augmentin 625 (Recent URTI course)'],
+      warningProtocol: 'Do not delay evaluation if patient cannot speak complete sentences or SpO2 < 93%. Connect directly with Pulmonology / Emergency oxygen support.'
+    },
+    {
+      id: 'cond-card-2',
+      conditionName: 'Paroxysmal Supraventricular Tachycardia (PSVT) & Hypertensive Spikes',
+      icdCode: 'I47.1',
+      severity: 'Critical',
+      diagnosedDate: '2025-02-09',
+      recommendedSpecialty: 'Cardiology & Emergency Critical Care',
+      primaryDoctorId: 'doc-5',
+      emergencyHospitalId: 'hosp-3',
+      clinicalSummary: 'Documented episodes of sudden rapid heart rate (>150 bpm), dizziness, and chest tightness. Requires urgent ECG triage and Cardiology consult.',
+      currentMedications: ['Metoprolol Succinate 25mg (SOS/Prophylaxis)'],
+      warningProtocol: 'Keep patient seated or semi-reclined. Immediate Cardiology tele-assessment and 108 cardiac ambulance standby if chest pain persists.'
+    },
+    {
+      id: 'cond-mat-3',
+      conditionName: 'High-Risk 2nd Trimester Pregnancy (24 Wks) with Borderline Anemia & BP Watch',
+      icdCode: 'O13.2',
+      severity: 'High-Risk Chronic',
+      diagnosedDate: '2026-07-18',
+      recommendedSpecialty: 'Obstetrics & Gynecology (Maternal Health)',
+      primaryDoctorId: 'doc-2',
+      emergencyHospitalId: 'hosp-2',
+      clinicalSummary: 'Registered 24-week ANC pregnancy linked with ASHA Kamla Bai. Any severe headache, blurred vision, bleeding, or reduced fetal movement requires immediate OBG + 102 Janani service.',
+      currentMedications: ['Iron & Folic Acid (IFA) Daily', 'Calcium + Vitamin D3'],
+      warningProtocol: 'Direct escalation to Sultania Zanana Obstetric Emergency Wing & Dr. Sunita Deshmukh.'
+    },
+    {
+      id: 'cond-gen-4',
+      conditionName: 'Acute Febrile Illness & Severe Dehydration Vulnerability',
+      icdCode: 'R50.9',
+      severity: 'Moderate Chronic',
+      diagnosedDate: '2026-10-24',
+      recommendedSpecialty: 'Internal Medicine / General Physician',
+      primaryDoctorId: 'doc-1',
+      emergencyHospitalId: 'hosp-1',
+      clinicalSummary: 'Prior episode of high-grade infectious fever with dehydration under Dr. Rajesh Verma (RX-BPL-2024-8841).',
+      currentMedications: ['Dolo 650 SOS', 'ORS Electrolyte Solution'],
+      warningProtocol: 'Immediate Internal Medicine review and IV fluid triage if unable to retain oral fluids.'
+    }
+  ]
+};

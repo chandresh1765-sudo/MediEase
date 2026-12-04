@@ -26,10 +26,13 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const { doctors, pharmacies, selectedLocation } = useApp();
+  const { doctors, pharmacies, selectedLocation, patientMedicalHistory, triggerOneClickUrgentCare } = useApp();
 
   const verifiedDoctorsCount = doctors.filter((d) => d.verificationStatus === 'verified').length;
   const verifiedPharmaciesCount = pharmacies.filter((p) => p.verificationStatus === 'verified').length;
+  const activeSeriousCondition =
+    patientMedicalHistory.seriousConditions.find((c) => c.id === patientMedicalHistory.activeConditionId) ||
+    patientMedicalHistory.seriousConditions[0];
 
   return (
     <div className="space-y-16 pb-12">
@@ -101,6 +104,32 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 >
                   <Stethoscope className="w-5 h-5 text-teal-700" />
                   Find a Doctor
+                </button>
+              </div>
+
+              {/* One-Click Care From Saved Medical History (for critically unwell patients unable to browse sections) */}
+              <div className="mt-2 p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-white to-amber-50/60 border border-rose-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
+                      Too Unwell to Browse? Saved Health History Ready
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-700 leading-snug">
+                    On file: <strong className="text-slate-900">{activeSeriousCondition.conditionName}</strong>
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => triggerOneClickUrgentCare()}
+                  className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-rose-600/20 shrink-0 transition-all hover:scale-[1.02]"
+                >
+                  <Zap className="w-4 h-4 text-amber-200 animate-pulse" />
+                  <span>1-Click Priority Consult</span>
                 </button>
               </div>
             </div>

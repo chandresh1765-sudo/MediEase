@@ -17,7 +17,8 @@ import {
   UserCheck,
   Building2,
   Store,
-  ShieldCheck
+  ShieldCheck,
+  Zap
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -32,7 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     selectedLocation,
     setSelectedLocation,
     notifications,
-    markNotificationRead
+    markNotificationRead,
+    triggerOneClickUrgentCare
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -125,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
           </div>
 
-          {/* Right actions: Location Selector */}
+          {/* Right actions: Location Selector & 1-Click Priority Care */}
           <div className="flex items-center gap-2.5 flex-wrap ml-auto">
             {/* Location selector */}
             <div className="flex items-center gap-1 text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">
@@ -142,6 +144,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 ))}
               </select>
             </div>
+
+            <button
+              onClick={() => triggerOneClickUrgentCare()}
+              title="Activate instant valid consultation & medical support using your saved medical history"
+              className="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-xs transition-all whitespace-nowrap"
+            >
+              <Zap className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
+              <span>1-Click Urgent Care</span>
+            </button>
           </div>
         </div>
       </div>

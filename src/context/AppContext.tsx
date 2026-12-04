@@ -16,7 +16,9 @@ import {
   HealthAlert,
   ProviderVerificationApplication,
   PlatformNotification,
-  VerificationStatus
+  VerificationStatus,
+  PatientMedicalHistory,
+  UrgentCareDispatch
 } from '../types';
 import {
   DEMO_USERS,
@@ -33,7 +35,8 @@ import {
   INITIAL_EMERGENCY_FACILITIES,
   INITIAL_HEALTH_ALERTS,
   INITIAL_VERIFICATION_APPLICATIONS,
-  INITIAL_NOTIFICATIONS
+  INITIAL_NOTIFICATIONS,
+  INITIAL_PATIENT_MEDICAL_HISTORY
 } from '../data/mockData';
 
 interface Toast {
@@ -62,6 +65,12 @@ interface AppContextType {
   healthAlerts: HealthAlert[];
   verificationApps: ProviderVerificationApplication[];
   notifications: PlatformNotification[];
+  patientMedicalHistory: PatientMedicalHistory;
+  urgentDispatches: UrgentCareDispatch[];
+  activeUrgentDispatch: UrgentCareDispatch | null;
+  setActiveUrgentDispatch: (dispatch: UrgentCareDispatch | null) => void;
+  showOneClickCareModal: boolean;
+  setShowOneClickCareModal: (show: boolean) => void;
   toasts: Toast[];
 
   // Actions
@@ -82,6 +91,13 @@ interface AppContextType {
   createHealthAlert: (alert: Omit<HealthAlert, 'id' | 'active'>) => void;
   toggleAlertStatus: (alertId: string) => void;
   markNotificationRead: (id: string) => void;
+  setActiveSeriousCondition: (conditionId: string) => void;
+  triggerOneClickUrgentCare: (options?: {
+    conditionId?: string;
+    serviceMode?: UrgentCareDispatch['serviceMode'];
+  }) => UrgentCareDispatch;
+  switchUrgentCareCondition: (dispatchId: string, conditionId: string) => void;
+  upgradeDispatchServiceMode: (dispatchId: string, serviceMode: UrgentCareDispatch['serviceMode']) => void;
   resetAllDemoData: () => void;
 
   // Guided walkthrough demo step
@@ -169,6 +185,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
   });
 
+  const [patientMedicalHistory, setPatientMedicalHistory] = useState<PatientMedicalHistory>(() => {
+    const saved = localStorage.getItem('raahsaathi_medical_history');
+    return saved ? JSON.parse(saved) : INITIAL_PATIENT_MEDICAL_HISTORY;
+  });
+
+  const [urgentDispatches, setUrgentDispatches] = useState<UrgentCareDispatch[]>(() => {
+    const saved = localStorage.getItem('raahsaathi_urgent_dispatches');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const [activeUrgentDispatch, setActiveUrgentDispatch] = useState<UrgentCareDispatch | null>(null);
+  const [showOneClickCareModal, setShowOneClickCareModal] = useState<boolean>(false);
+
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [guidedStep, setGuidedStep] = useState<number>(1);
   const [showGuidedTour, setShowGuidedTour] = useState<boolean>(false);
@@ -229,6 +258,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem('raahsaathi_notifs', JSON.stringify(notifications));
   }, [notifications]);
+
+  useEffect(() => {
+    localStorage.setItem('raahsaathi_medical_history', JSON.stringify(patientMedicalHistory));
+  }, [patientMedicalHistory]);
+
+  useEffect(() => {
+    localStorage.setItem('raahsaathi_urgent_dispatches', JSON.stringify(urgentDispatches));
+  }, [urgentDispatches]);
 
   // Toast handler
   const showToast = (message: string, type: Toast['type'] = 'success') => {
@@ -646,6 +683,273 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  // Switch active serious condition on saved medical history
+  const setActiveSeriousCondition = (conditionId: string) => {
+    setPatientMedicalHistory((prev) => ({
+      ...prev,
+      activeConditionId: conditionId
+    }));
+  };
+
+  // One-click priority consultation & medical service using stored old patient data
+  const triggerOneClickUrgentCare = (options?: {
+    conditionId?: string;
+    serviceMode?: UrgentCareDispatch['serviceMode'];
+  }): UrgentCareDispatch => {
+    const patientProfile = currentUser.role === 'patient' ? currentUser : DEMO_USERS.patient;
+    const chosenConditionId = options?.conditionId || patientMedicalHistory.activeConditionId;
+    const condition =
+      patientMedicalHistory.seriousConditions.find((c) => c.id === chosenConditionId) ||
+      patientMedicalHistory.seriousConditions[0];
+
+    if (options?.conditionId && options.conditionId !== patientMedicalHistory.activeConditionId) {
+      setPatientMedicalHistory((prev) => ({ ...prev, activeConditionId: condition.id }));
+    }
+
+    const serviceMode: UrgentCareDispatch['serviceMode'] = options?.serviceMode || 'priority_teleconsult';
+
+    const matchedDoctor =
+      doctors.find((d) => d.id === condition.primaryDoctorId && d.verificationStatus === 'verified') ||
+      doctors.find((d) => d.verificationStatus === 'verified') ||
+      doctors[0];
+
+    const matchedHospital =
+      hospitals.find((h) => h.id === condition.emergencyHospitalId) || hospitals[0];
+
+    const patientPrescriptions = prescriptions.filter((p) => p.patientId === patientProfile.id);
+    const rxNumbers = patientPrescriptions.map((p) => p.prescriptionNumber);
+
+    const lastVitalsStr = `BP ${patientMedicalHistory.lastVitals.bloodPressure} | SpO2 ${patientMedicalHistory.lastVitals.spo2} | Pulse ${patientMedicalHistory.lastVitals.pulseRate} | Temp ${patientMedicalHistory.lastVitals.temperature}`;
+    const addressStr = `${patientProfile.location.area}, ${patientProfile.location.city}, ${patientProfile.location.state}${
+      patientProfile.location.pincode ? ` - ${patientProfile.location.pincode}` : ''
+    }`;
+
+    const fullHistorySummary = `[1-CLICK PRIORITY CARE - SAVED MEDICAL RECORD] Condition: ${condition.conditionName} (${condition.severity}). Summary: ${condition.clinicalSummary} Allergies: ${patientMedicalHistory.allergies.join(', ')}. Blood Group: ${patientMedicalHistory.bloodGroup}. Current Meds: ${condition.currentMedications.join(', ')}. Last Vitals (${patientMedicalHistory.lastVitals.recordedAt}): ${lastVitalsStr}. Prior Rx: ${rxNumbers.join(', ') || 'On file'}.`;
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    const aptId = `apt-urgent-${Date.now().toString().slice(-4)}`;
+    const newApt: Appointment = {
+      id: aptId,
+      patientId: patientProfile.id,
+      patientName: patientProfile.name,
+      patientPhone: patientProfile.phone,
+      doctorId: matchedDoctor.id,
+      doctorName: matchedDoctor.name,
+      doctorSpecialty: matchedDoctor.specialty,
+      hospitalName: matchedHospital.name,
+      appointmentDate: todayStr,
+      appointmentTime: 'Immediate (Priority Care)',
+      consultationMode: 'video',
+      reasonForVisit: `[URGENT 1-CLICK] ${condition.conditionName} — Patient unable to fill manual forms; auto-routed from saved medical records.`,
+      symptomsSummary: fullHistorySummary,
+      status: 'confirmed',
+      createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }),
+      clinicalNotes: `Verified Council Reg: ${matchedDoctor.councilRegistrationNumber}. Allergies: ${patientMedicalHistory.allergies.join(', ')}.`,
+      prescriptionId: patientPrescriptions[0]?.id
+    };
+
+    setAppointments((prev) => [newApt, ...prev]);
+
+    const dispatchStatus: UrgentCareDispatch['status'] =
+      serviceMode === 'ambulance_dispatch'
+        ? 'ambulance_dispatched'
+        : serviceMode === 'home_paramedic'
+        ? 'home_team_en_route'
+        : 'consult_ready';
+
+    const newDispatch: UrgentCareDispatch = {
+      id: `uc-${Date.now().toString().slice(-5)}`,
+      requestCode: `SOS-RAAH-${Math.floor(1000 + Math.random() * 9000)}`,
+      patientId: patientProfile.id,
+      patientName: patientProfile.name,
+      patientPhone: patientProfile.phone,
+      address: addressStr,
+      conditionId: condition.id,
+      conditionName: condition.conditionName,
+      severity: condition.severity,
+      matchedDoctorId: matchedDoctor.id,
+      matchedDoctorName: matchedDoctor.name,
+      matchedDoctorSpecialty: matchedDoctor.specialty,
+      doctorRegistrationNumber: matchedDoctor.councilRegistrationNumber,
+      hospitalId: matchedHospital.id,
+      hospitalName: matchedHospital.name,
+      serviceMode,
+      appointmentId: aptId,
+      attachedHistorySummary: condition.clinicalSummary,
+      attachedPrescriptionNumbers: rxNumbers,
+      allergies: patientMedicalHistory.allergies,
+      bloodGroup: patientMedicalHistory.bloodGroup,
+      lastVitalsSummary: lastVitalsStr,
+      status: dispatchStatus,
+      createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })
+    };
+
+    setUrgentDispatches((prev) => [newDispatch, ...prev]);
+    setActiveUrgentDispatch(newDispatch);
+    setShowOneClickCareModal(true);
+
+    // Priority notifications to Doctor and Hospital portals
+    const docNotif: PlatformNotification = {
+      id: `notif-doc-${Date.now()}`,
+      recipientUserId: matchedDoctor.id,
+      recipientRole: 'doctor',
+      title: `URGENT 1-Click Consult: ${patientProfile.name}`,
+      message: `${condition.conditionName} (${condition.severity}). Saved medical records & allergies auto-attached. Immediate consultation confirmed.`,
+      type: 'emergency',
+      linkToModule: 'doctor-dashboard',
+      timestamp: 'Just now',
+      isRead: false
+    };
+
+    const hospNotif: PlatformNotification = {
+      id: `notif-hosp-${Date.now() + 1}`,
+      recipientUserId: matchedHospital.id,
+      recipientRole: 'hospital',
+      title: `Priority Patient Alert (${newDispatch.requestCode})`,
+      message: `${patientProfile.name} activated 1-Click Urgent Care for ${condition.conditionName}. Blood Group: ${patientMedicalHistory.bloodGroup}.`,
+      type: 'emergency',
+      linkToModule: 'hospital-dashboard',
+      timestamp: 'Just now',
+      isRead: false
+    };
+
+    setNotifications((prev) => [docNotif, hospNotif, ...prev]);
+    showToast(
+      `Priority care activated with ${matchedDoctor.name} using your saved medical records!`,
+      'success'
+    );
+
+    return newDispatch;
+  };
+
+  // Switch active serious condition on an open urgent care session without duplicating appointments
+  const switchUrgentCareCondition = (dispatchId: string, conditionId: string) => {
+    const condition =
+      patientMedicalHistory.seriousConditions.find((c) => c.id === conditionId) ||
+      patientMedicalHistory.seriousConditions[0];
+
+    setPatientMedicalHistory((prev) => ({ ...prev, activeConditionId: condition.id }));
+
+    const matchedDoctor =
+      doctors.find((d) => d.id === condition.primaryDoctorId && d.verificationStatus === 'verified') ||
+      doctors.find((d) => d.verificationStatus === 'verified') ||
+      doctors[0];
+
+    const matchedHospital =
+      hospitals.find((h) => h.id === condition.emergencyHospitalId) || hospitals[0];
+
+    const existingDispatch = urgentDispatches.find((d) => d.id === dispatchId) || activeUrgentDispatch;
+    const linkedAptId = existingDispatch?.appointmentId || '';
+
+    setUrgentDispatches((prev) =>
+      prev.map((d) => {
+        if (d.id !== dispatchId) return d;
+        return {
+          ...d,
+          conditionId: condition.id,
+          conditionName: condition.conditionName,
+          severity: condition.severity,
+          matchedDoctorId: matchedDoctor.id,
+          matchedDoctorName: matchedDoctor.name,
+          matchedDoctorSpecialty: matchedDoctor.specialty,
+          doctorRegistrationNumber: matchedDoctor.councilRegistrationNumber,
+          hospitalId: matchedHospital.id,
+          hospitalName: matchedHospital.name,
+          attachedHistorySummary: condition.clinicalSummary
+        };
+      })
+    );
+
+    setActiveUrgentDispatch((prev) =>
+      prev && prev.id === dispatchId
+        ? {
+            ...prev,
+            conditionId: condition.id,
+            conditionName: condition.conditionName,
+            severity: condition.severity,
+            matchedDoctorId: matchedDoctor.id,
+            matchedDoctorName: matchedDoctor.name,
+            matchedDoctorSpecialty: matchedDoctor.specialty,
+            doctorRegistrationNumber: matchedDoctor.councilRegistrationNumber,
+            hospitalId: matchedHospital.id,
+            hospitalName: matchedHospital.name,
+            attachedHistorySummary: condition.clinicalSummary
+          }
+        : prev
+    );
+
+    if (linkedAptId) {
+      setAppointments((prev) =>
+        prev.map((apt) =>
+          apt.id === linkedAptId
+            ? {
+                ...apt,
+                doctorId: matchedDoctor.id,
+                doctorName: matchedDoctor.name,
+                doctorSpecialty: matchedDoctor.specialty,
+                hospitalName: matchedHospital.name,
+                reasonForVisit: `[URGENT 1-CLICK] ${condition.conditionName} — Patient unable to fill manual forms; auto-routed from saved medical records.`
+              }
+            : apt
+        )
+      );
+    }
+
+    showToast(`Re-routed priority care to ${matchedDoctor.name} (${matchedDoctor.specialty})`, 'info');
+  };
+
+  // Upgrade or change service mode during an active 1-click urgent session (e.g., request ambulance or home paramedic)
+  const upgradeDispatchServiceMode = (
+    dispatchId: string,
+    serviceMode: UrgentCareDispatch['serviceMode']
+  ) => {
+    const newStatus: UrgentCareDispatch['status'] =
+      serviceMode === 'ambulance_dispatch'
+        ? 'ambulance_dispatched'
+        : serviceMode === 'home_paramedic'
+        ? 'home_team_en_route'
+        : 'consult_ready';
+
+    let target: UrgentCareDispatch | undefined;
+
+    setUrgentDispatches((prev) =>
+      prev.map((d) => {
+        if (d.id === dispatchId) {
+          target = { ...d, serviceMode, status: newStatus };
+          return target;
+        }
+        return d;
+      })
+    );
+
+    setActiveUrgentDispatch((prev) =>
+      prev && prev.id === dispatchId ? { ...prev, serviceMode, status: newStatus } : prev
+    );
+
+    if (target) {
+      const label =
+        serviceMode === 'ambulance_dispatch'
+          ? '108 Emergency Ambulance Dispatched'
+          : serviceMode === 'home_paramedic'
+          ? 'Home Medical Team / Paramedic Dispatched'
+          : 'Priority Tele-Consult Ready';
+
+      const hospAlert: PlatformNotification = {
+        id: `notif-upg-${Date.now()}`,
+        recipientUserId: target.hospitalId,
+        recipientRole: 'hospital',
+        title: `${label} (${target.requestCode})`,
+        message: `Dispatch requested for ${target.patientName} at ${target.address}. Condition: ${target.conditionName}.`,
+        type: 'emergency',
+        linkToModule: 'hospital-dashboard',
+        timestamp: 'Just now',
+        isRead: false
+      };
+      setNotifications((prev) => [hospAlert, ...prev]);
+      showToast(`${label} to ${target.address}!`, 'warning');
+    }
+  };
+
   // Reset demo data to pristine state
   const resetAllDemoData = () => {
     localStorage.clear();
@@ -663,6 +967,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setHealthAlerts(INITIAL_HEALTH_ALERTS);
     setVerificationApps(INITIAL_VERIFICATION_APPLICATIONS);
     setNotifications(INITIAL_NOTIFICATIONS);
+    setPatientMedicalHistory(INITIAL_PATIENT_MEDICAL_HISTORY);
+    setUrgentDispatches([]);
+    setActiveUrgentDispatch(null);
+    setShowOneClickCareModal(false);
     showToast('All demonstration data has been reset to default state.', 'info');
   };
 
@@ -687,6 +995,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         healthAlerts,
         verificationApps,
         notifications,
+        patientMedicalHistory,
+        urgentDispatches,
+        activeUrgentDispatch,
+        setActiveUrgentDispatch,
+        showOneClickCareModal,
+        setShowOneClickCareModal,
         toasts,
         showToast,
         dismissToast,
@@ -705,6 +1019,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         createHealthAlert,
         toggleAlertStatus,
         markNotificationRead,
+        setActiveSeriousCondition,
+        triggerOneClickUrgentCare,
+        switchUrgentCareCondition,
+        upgradeDispatchServiceMode,
         resetAllDemoData,
         guidedStep,
         setGuidedStep,

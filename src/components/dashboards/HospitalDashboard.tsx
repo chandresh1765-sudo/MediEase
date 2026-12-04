@@ -12,11 +12,12 @@ import {
   Users,
   Activity,
   AlertTriangle,
-  FileText
+  FileText,
+  Ambulance
 } from 'lucide-react';
 
 export const HospitalDashboard: React.FC = () => {
-  const { hospitals, appointments, doctors } = useApp();
+  const { hospitals, appointments, doctors, urgentDispatches } = useApp();
 
   const hospital = hospitals.find((h) => h.id === 'hosp-1') || hospitals[0];
   const affiliatedDocs = doctors.filter((d) => d.hospitalId === hospital.id || d.hospitalAffiliation.includes('Bhopal Memorial'));
@@ -127,6 +128,43 @@ export const HospitalDashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Incoming 1-Click Emergency & Serious Condition Dispatches */}
+      {urgentDispatches.length > 0 && (
+        <div className="bg-rose-50 border-2 border-rose-300 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-base text-rose-950 flex items-center gap-2">
+              <Ambulance className="w-5 h-5 text-rose-600 animate-pulse" />
+              Incoming 1-Click Urgent Care & Dispatch Requests ({urgentDispatches.length})
+            </h3>
+            <span className="text-[10px] font-bold uppercase bg-rose-600 text-white px-2.5 py-0.5 rounded-full">
+              Medical History Attached
+            </span>
+          </div>
+          <div className="divide-y divide-rose-200 text-xs">
+            {urgentDispatches.map((d) => (
+              <div key={d.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-rose-700">{d.requestCode}</span>
+                    <span className="font-bold text-slate-900">{d.patientName}</span>
+                    <span className="text-[10px] font-bold bg-white px-2 py-0.5 rounded border border-rose-200 text-rose-800">
+                      {d.bloodGroup}
+                    </span>
+                  </div>
+                  <p className="text-slate-700 font-semibold">{d.conditionName}</p>
+                  <p className="text-slate-500">
+                    Address: {d.address} • Phone: {d.patientPhone} • Allergies: {d.allergies.join(', ')}
+                  </p>
+                </div>
+                <span className="font-bold uppercase text-[10px] bg-rose-600 text-white px-3 py-1 rounded-full self-start sm:self-center">
+                  {d.status.replace(/_/g, ' ')}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Hospital Referral & Inpatient Queue */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
