@@ -54,7 +54,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </span>
                 <HeartPulse className="w-4 h-4 text-teal-600 animate-pulse" />
                 <span className="tracking-wide">
-                  <strong className="font-black text-slate-900">RAAH<span className="text-teal-700">SAATHI</span></strong> • Healthcare Access & Emergency Support
+                  <strong className="font-black text-slate-900">MEDI<span className="text-teal-700">EASE</span></strong> • Healthcare Access & Emergency Support
                 </span>
               </div>
 
@@ -143,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       <HeartPulse className="w-5 h-5 animate-pulse" />
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">Raahsaathi Care Flow</div>
+                      <div className="font-bold text-slate-900 text-sm">MediEase Care Flow</div>
                       <div className="text-[10px] text-teal-700 font-semibold uppercase flex items-center gap-1.5">
                         <span className="relative flex h-1.5 w-1.5">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -229,13 +229,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
           <div className="text-xs font-bold uppercase tracking-wider text-teal-700">
-            Raahsaathi Integrated Care Workflow
+            MediEase Integrated Care Workflow
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Connecting Every Step from Symptom to Cure
           </h2>
           <p className="text-sm text-slate-600">
-            Unlike fragmented apps, Raahsaathi unites clinical guidance, certified practitioners, and local medicine fulfillment into a single verified loop.
+            Unlike fragmented apps, MediEase unites clinical guidance, certified practitioners, and local medicine fulfillment into a single verified loop.
           </p>
         </div>
 
@@ -299,7 +299,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Designed for Rural and Semi-Urban Realities
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              In districts like Sehore and Raisen, patients often travel 30+ kilometres without knowing if a doctor is available or if pharmacies have essential fever, maternal, or antibiotic medicines. Raahsaathi bridges this critical gap.
+              In districts like Sehore and Raisen, patients often travel 30+ kilometres without knowing if a doctor is available or if pharmacies have essential fever, maternal, or antibiotic medicines. MediEase bridges this critical gap.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

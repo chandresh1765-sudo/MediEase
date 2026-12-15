@@ -23,12 +23,12 @@ interface GuidedTourModalProps {
 export const DEMO_STORY_STEPS = [
   {
     step: 1,
-    title: '1. Patient Opens Raahsaathi',
+    title: '1. Patient Opens MediEase',
     targetPage: 'home',
     role: 'patient',
     category: 'Landing & Discovery',
     icon: Compass,
-    description: 'Patient lands on Raahsaathi. The platform connects symptom assessment with verified local doctors and controlled medicine access in rural and urban Madhya Pradesh.',
+    description: 'Patient lands on MediEase. The platform connects symptom assessment with verified local doctors and controlled medicine access in rural and urban Madhya Pradesh.',
     actionText: 'Go to Home Screen'
   },
   {
@@ -251,7 +251,7 @@ export const GuidedTourModal: React.FC<GuidedTourModalProps> = ({ onNavigate }) 
                 </span>
                 <span className="text-xs text-teal-200">Connected Healthcare</span>
               </div>
-              <h2 className="text-xl font-bold mt-1">Raahsaathi Connected Care Journey</h2>
+              <h2 className="text-xl font-bold mt-1">MediEase Connected Care Journey</h2>
             </div>
           </div>
           <button

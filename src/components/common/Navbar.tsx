@@ -171,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <div className="flex flex-col justify-center">
               <div className="flex items-center gap-2">
                 <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 whitespace-nowrap leading-none">
-                  RAAH<span className="text-teal-600">SAATHI</span>
+                  MEDI<span className="text-teal-600">EASE</span>
                 </span>
                 <span className="text-[9px] font-extrabold tracking-wider uppercase bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded border border-teal-200 hidden sm:inline-block">
                   Healthcare

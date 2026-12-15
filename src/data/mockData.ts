@@ -35,7 +35,7 @@ export const DEMO_USERS: Record<string, User> = {
   doctor: {
     id: 'user-doc-1',
     name: 'Dr. Rajesh Verma',
-    email: 'dr.rajesh.verma@raahsaathi.org',
+    email: 'dr.rajesh.verma@mediease.org',
     role: 'doctor',
     phone: '+91 94250 88123',
     location: {
@@ -703,7 +703,7 @@ export const INITIAL_PRESCRIPTIONS: Prescription[] = [
 export const INITIAL_ORDERS: MedicineOrder[] = [
   {
     id: 'ord-5001',
-    orderNumber: 'ORD-RAAH-2026-5001',
+    orderNumber: 'ORD-MEDI-2026-5001',
     patientId: 'user-patient-1',
     patientName: 'Ananya Sharma',
     patientPhone: '+91 98261 44520',
@@ -1124,7 +1124,7 @@ export const INITIAL_NOTIFICATIONS = [
     recipientUserId: 'user-patient-1',
     recipientRole: 'patient' as const,
     title: 'Medicine Order Packed',
-    message: 'Sanjeevani Medicos has marked Order #ORD-RAAH-2026-5001 as Ready for Pickup.',
+    message: 'Sanjeevani Medicos has marked Order #ORD-MEDI-2026-5001 as Ready for Pickup.',
     type: 'order' as const,
     linkToModule: 'medicines',
     timestamp: '45 mins ago',

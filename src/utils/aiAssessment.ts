@@ -75,7 +75,7 @@ export function runAIAssessment(input: SymptomAssessmentInput, availableDoctors:
         'Do NOT administer solid foods or oral medications without medical dispatch advice.',
         'Carry all current prescription papers and medical records with you to the emergency department.'
       ],
-      urgentWarning: 'EMERGENCY RED FLAG DETECTED: Raahsaathi has prioritized emergency triage protocols. Please reach an emergency facility immediately.',
+      urgentWarning: 'EMERGENCY RED FLAG DETECTED: MediEase has prioritized emergency triage protocols. Please reach an emergency facility immediately.',
       questionsForDoctor: [
         'What immediate stabilization tests (ECG, Arterial Blood Gas, Troponin, CBC) are indicated?',
         'Does the patient require emergency intravenous fluid resuscitation or oxygen therapy?'

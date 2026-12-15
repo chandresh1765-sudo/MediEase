@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
             <div>
               <div className="font-bold text-white text-base">
-                Raahsaathi Digital Healthcare System
+                MediEase Digital Healthcare System
               </div>
               <div className="text-xs text-teal-400 font-medium">
                 Dedicated to Universal Healthcare Access and Community Well-being
@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white">
                 <HeartPulse className="w-5 h-5" />
               </div>
-              <span className="text-2xl font-black tracking-tight">RAAH<span className="text-teal-400">SAATHI</span></span>
+              <span className="text-2xl font-black tracking-tight">MEDI<span className="text-teal-400">EASE</span></span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               “Your Companion on the Road to Better Health.”
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <span>Responsible AI & Medical Disclaimer</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              Raahsaathi AI provides triage navigation guidance based on clinical algorithms. It does not provide definitive medical diagnoses, issue independent prescriptions, or substitute for professional medical care. In case of acute medical emergencies, immediately dial 108 or proceed to the nearest emergency department.
+              MediEase AI provides triage navigation guidance based on clinical algorithms. It does not provide definitive medical diagnoses, issue independent prescriptions, or substitute for professional medical care. In case of acute medical emergencies, immediately dial 108 or proceed to the nearest emergency department.
             </p>
             <p className="text-[10px] text-slate-500">
               Developed as a connected digital platform for integrated healthcare access and emergency response.
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 Raahsaathi Healthcare Access Platform. All rights reserved.</p>
+          <p>© 2026 MediEase Healthcare Access Platform. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span>Good Health & Well-being</span>
             <span>•</span>

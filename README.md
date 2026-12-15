@@ -1,4 +1,4 @@
-# Raahsaathi: AI-Assisted Healthcare Access & Emergency Support System
+# MediEase: AI-Assisted Healthcare Access & Emergency Support System
 
 > **“Your Companion on the Road to Better Health”**  
 > **Platform:** AI-Assisted Healthcare Access & Emergency Support System  
@@ -10,7 +10,7 @@
 
 In semi-urban and rural regions (such as Bhopal, Sehore, and Raisen districts in Madhya Pradesh), patients frequently travel 30+ kilometres without knowing whether an accredited doctor is available, whether pharmacies stock essential medicines, or whether an acute condition warrants emergency hospital admission.
 
-**Raahsaathi** bridges this critical gap through an integrated digital healthcare platform:
+**MediEase** bridges this critical gap through an integrated digital healthcare platform:
 
 $$\text{Symptoms} \longrightarrow \text{AI Guidance} \longrightarrow \text{Verified Doctor} \longrightarrow \text{Consultation} \longrightarrow \text{Prescription Vault} \longrightarrow \text{Pharmacy Stock} \longrightarrow \text{Medicine Access} \longrightarrow \text{Emergency 108}$$
 
@@ -126,4 +126,4 @@ To experience the complete end-to-end integration workflow:
 - **Responsive Design**: Mobile, Tablet, and Desktop optimized
 
 ---
-*Raahsaathi — AI-Assisted Healthcare Access & Emergency Support System.*
+*MediEase — AI-Assisted Healthcare Access & Emergency Support System.*

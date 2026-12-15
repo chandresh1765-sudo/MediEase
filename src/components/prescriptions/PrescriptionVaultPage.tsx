@@ -346,7 +346,7 @@ export const PrescriptionVaultPage: React.FC<PrescriptionVaultPageProps> = ({
                 </div>
                 <div className="text-right">
                   <div className="font-bold text-teal-800">Digitally Verified & Stamped</div>
-                  <div className="text-slate-400 font-mono">Raahsaathi Secure E-Prescription Seal</div>
+                  <div className="text-slate-400 font-mono">MediEase Secure E-Prescription Seal</div>
                 </div>
               </div>
             </div>

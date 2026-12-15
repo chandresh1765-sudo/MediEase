@@ -112,86 +112,86 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Current logged in user & role
   const [currentUser, setCurrentUser] = useState<User>(() => {
-    const saved = localStorage.getItem('raahsaathi_user');
+    const saved = localStorage.getItem('mediease_user');
     return saved ? JSON.parse(saved) : DEMO_USERS.patient;
   });
 
   const [selectedLocation, setSelectedLocation] = useState<string>(() => {
-    return localStorage.getItem('raahsaathi_location') || 'Bhopal (All Zones)';
+    return localStorage.getItem('mediease_location') || 'Bhopal (All Zones)';
   });
 
   // State collections with localStorage support
   const [doctors, setDoctors] = useState<Doctor[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_doctors');
+    const saved = localStorage.getItem('mediease_doctors');
     return saved ? JSON.parse(saved) : INITIAL_DOCTORS;
   });
 
   const [hospitals, setHospitals] = useState<Hospital[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_hospitals');
+    const saved = localStorage.getItem('mediease_hospitals');
     return saved ? JSON.parse(saved) : INITIAL_HOSPITALS;
   });
 
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_pharmacies');
+    const saved = localStorage.getItem('mediease_pharmacies');
     return saved ? JSON.parse(saved) : INITIAL_PHARMACIES;
   });
 
   const [medicines] = useState<Medicine[]>(INITIAL_MEDICINES);
 
   const [inventory, setInventory] = useState<PharmacyInventoryItem[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_inventory');
+    const saved = localStorage.getItem('mediease_inventory');
     return saved ? JSON.parse(saved) : INITIAL_INVENTORY;
   });
 
   const [appointments, setAppointments] = useState<Appointment[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_appointments');
+    const saved = localStorage.getItem('mediease_appointments');
     return saved ? JSON.parse(saved) : INITIAL_APPOINTMENTS;
   });
 
   const [prescriptions, setPrescriptions] = useState<Prescription[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_prescriptions');
+    const saved = localStorage.getItem('mediease_prescriptions');
     return saved ? JSON.parse(saved) : INITIAL_PRESCRIPTIONS;
   });
 
   const [orders, setOrders] = useState<MedicineOrder[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_orders');
+    const saved = localStorage.getItem('mediease_orders');
     return saved ? JSON.parse(saved) : INITIAL_ORDERS;
   });
 
   const [maternalRecord, setMaternalRecord] = useState<MaternalHealthRecord>(() => {
-    const saved = localStorage.getItem('raahsaathi_maternal');
+    const saved = localStorage.getItem('mediease_maternal');
     return saved ? JSON.parse(saved) : INITIAL_MATERNAL_RECORD;
   });
 
   const [childRecord, setChildRecord] = useState<ChildHealthRecord>(() => {
-    const saved = localStorage.getItem('raahsaathi_child');
+    const saved = localStorage.getItem('mediease_child');
     return saved ? JSON.parse(saved) : INITIAL_CHILD_RECORD;
   });
 
   const [emergencyFacilities] = useState<EmergencyFacility[]>(INITIAL_EMERGENCY_FACILITIES);
 
   const [healthAlerts, setHealthAlerts] = useState<HealthAlert[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_alerts');
+    const saved = localStorage.getItem('mediease_alerts');
     return saved ? JSON.parse(saved) : INITIAL_HEALTH_ALERTS;
   });
 
   const [verificationApps, setVerificationApps] = useState<ProviderVerificationApplication[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_verifications');
+    const saved = localStorage.getItem('mediease_verifications');
     return saved ? JSON.parse(saved) : INITIAL_VERIFICATION_APPLICATIONS;
   });
 
   const [notifications, setNotifications] = useState<PlatformNotification[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_notifs');
+    const saved = localStorage.getItem('mediease_notifs');
     return saved ? JSON.parse(saved) : INITIAL_NOTIFICATIONS;
   });
 
   const [patientMedicalHistory, setPatientMedicalHistory] = useState<PatientMedicalHistory>(() => {
-    const saved = localStorage.getItem('raahsaathi_medical_history');
+    const saved = localStorage.getItem('mediease_medical_history');
     return saved ? JSON.parse(saved) : INITIAL_PATIENT_MEDICAL_HISTORY;
   });
 
   const [urgentDispatches, setUrgentDispatches] = useState<UrgentCareDispatch[]>(() => {
-    const saved = localStorage.getItem('raahsaathi_urgent_dispatches');
+    const saved = localStorage.getItem('mediease_urgent_dispatches');
     return saved ? JSON.parse(saved) : [];
   });
 
@@ -204,67 +204,67 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Sync to local storage
   useEffect(() => {
-    localStorage.setItem('raahsaathi_user', JSON.stringify(currentUser));
+    localStorage.setItem('mediease_user', JSON.stringify(currentUser));
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_location', selectedLocation);
+    localStorage.setItem('mediease_location', selectedLocation);
   }, [selectedLocation]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_doctors', JSON.stringify(doctors));
+    localStorage.setItem('mediease_doctors', JSON.stringify(doctors));
   }, [doctors]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_hospitals', JSON.stringify(hospitals));
+    localStorage.setItem('mediease_hospitals', JSON.stringify(hospitals));
   }, [hospitals]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_pharmacies', JSON.stringify(pharmacies));
+    localStorage.setItem('mediease_pharmacies', JSON.stringify(pharmacies));
   }, [pharmacies]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_inventory', JSON.stringify(inventory));
+    localStorage.setItem('mediease_inventory', JSON.stringify(inventory));
   }, [inventory]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_appointments', JSON.stringify(appointments));
+    localStorage.setItem('mediease_appointments', JSON.stringify(appointments));
   }, [appointments]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_prescriptions', JSON.stringify(prescriptions));
+    localStorage.setItem('mediease_prescriptions', JSON.stringify(prescriptions));
   }, [prescriptions]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_orders', JSON.stringify(orders));
+    localStorage.setItem('mediease_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_maternal', JSON.stringify(maternalRecord));
+    localStorage.setItem('mediease_maternal', JSON.stringify(maternalRecord));
   }, [maternalRecord]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_child', JSON.stringify(childRecord));
+    localStorage.setItem('mediease_child', JSON.stringify(childRecord));
   }, [childRecord]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_alerts', JSON.stringify(healthAlerts));
+    localStorage.setItem('mediease_alerts', JSON.stringify(healthAlerts));
   }, [healthAlerts]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_verifications', JSON.stringify(verificationApps));
+    localStorage.setItem('mediease_verifications', JSON.stringify(verificationApps));
   }, [verificationApps]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_notifs', JSON.stringify(notifications));
+    localStorage.setItem('mediease_notifs', JSON.stringify(notifications));
   }, [notifications]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_medical_history', JSON.stringify(patientMedicalHistory));
+    localStorage.setItem('mediease_medical_history', JSON.stringify(patientMedicalHistory));
   }, [patientMedicalHistory]);
 
   useEffect(() => {
-    localStorage.setItem('raahsaathi_urgent_dispatches', JSON.stringify(urgentDispatches));
+    localStorage.setItem('mediease_urgent_dispatches', JSON.stringify(urgentDispatches));
   }, [urgentDispatches]);
 
   // Toast handler
@@ -444,7 +444,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const createMedicineOrder = (
     orderData: Omit<MedicineOrder, 'id' | 'createdAt' | 'updatedAt' | 'orderNumber' | 'status'>
   ): MedicineOrder => {
-    const orderNum = `ORD-RAAH-2026-${Math.floor(5100 + Math.random() * 8900)}`;
+    const orderNum = `ORD-MEDI-2026-${Math.floor(5100 + Math.random() * 8900)}`;
     const newOrder: MedicineOrder = {
       ...orderData,
       id: `ord-${Date.now().toString().slice(-6)}`,
@@ -759,7 +759,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const newDispatch: UrgentCareDispatch = {
       id: `uc-${Date.now().toString().slice(-5)}`,
-      requestCode: `SOS-RAAH-${Math.floor(1000 + Math.random() * 9000)}`,
+      requestCode: `SOS-MEDI-${Math.floor(1000 + Math.random() * 9000)}`,
       patientId: patientProfile.id,
       patientName: patientProfile.name,
       patientPhone: patientProfile.phone,
