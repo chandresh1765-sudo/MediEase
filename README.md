@@ -64,7 +64,7 @@ A top demo toolbar allows judges to switch instantaneously between all 5 stakeho
 
 1. Clone or navigate to the repository directory:
    ```bash
-   cd /Users/rishabhdubey/Downloads/MediEase
+   cd /Users/rishabhdubey/Downloads/mediease
    ```
 
 2. Install dependencies:
