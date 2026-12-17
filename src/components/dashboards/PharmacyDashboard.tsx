@@ -265,8 +265,8 @@ export const PharmacyDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-            <table className="w-full text-left text-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs">
+            <table className="w-full min-w-[640px] text-left text-xs">
               <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="p-3.5">Medicine Name</th>

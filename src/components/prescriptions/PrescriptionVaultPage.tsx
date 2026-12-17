@@ -297,8 +297,8 @@ export const PrescriptionVaultPage: React.FC<PrescriptionVaultPageProps> = ({
                 <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wide text-[11px]">
                   ℞ Prescribed Medications:
                 </span>
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
-                  <table className="w-full text-left text-xs">
+                <div className="border border-slate-200 rounded-xl overflow-x-auto">
+                  <table className="w-full min-w-[560px] text-left text-xs">
                     <thead className="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
                       <tr>
                         <th className="p-2.5">Medicine Name</th>

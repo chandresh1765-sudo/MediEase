@@ -9,7 +9,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 text-sm mt-16">
       {/* Top Banner: SDG 3 & Innovation Highlight */}
-      <div className="border-b border-slate-800 bg-slate-950/70 py-6 px-4">
+      <div className="border-b border-slate-800 bg-slate-950/70 py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center border border-teal-500/30">

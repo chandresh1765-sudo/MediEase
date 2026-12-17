@@ -52,7 +52,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-slate-50 text-slate-800">
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
 
       <main className="flex-1">
